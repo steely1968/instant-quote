@@ -9,249 +9,249 @@
 
 <style>
 * {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-font-family: Arial, Helvetica, sans-serif;
-background: #f3f3f3;
-color: #222;
-line-height: 1.5;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f3f3;
+    color: #222;
+    line-height: 1.5;
 }
 
 header {
-background: #111;
-color: white;
-text-align: center;
-padding: 30px 15px;
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
 }
 
 header h1 {
-font-size: clamp(28px, 5vw, 46px);
-font-weight: bold;
-letter-spacing: 2px;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 header p {
-margin-top: 8px;
-font-size: 16px;
+    margin-top: 8px;
+    font-size: 16px;
 }
 
 .container {
-max-width: 900px;
-margin: 30px auto;
-padding: 0 15px;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
 }
 
 .card {
-background: white;
-border-radius: 10px;
-box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-padding: 25px;
-margin-bottom: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    padding: 25px;
+    margin-bottom: 25px;
 }
 
 .card h2 {
-font-size: 24px;
-margin-bottom: 8px;
+    font-size: 24px;
+    margin-bottom: 8px;
 }
 
 .card h3 {
-margin-top: 20px;
-margin-bottom: 10px;
+    margin-top: 20px;
+    margin-bottom: 10px;
 }
 
 .description {
-color: #666;
-margin-bottom: 20px;
+    color: #666;
+    margin-bottom: 20px;
 }
 
 .form-row {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 15px;
-margin-bottom: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
 }
 
 .field {
-display: flex;
-flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 label {
-font-weight: bold;
-margin-bottom: 6px;
+    font-weight: bold;
+    margin-bottom: 6px;
 }
 
 input,
 select {
-width: 100%;
-padding: 12px;
-border: 1px solid #bbb;
-border-radius: 6px;
-font-size: 16px;
-background: white;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 16px;
+    background: white;
 }
 
 input:focus,
 select:focus {
-outline: none;
-border-color: #111;
+    outline: none;
+    border-color: #111;
 }
 
 button {
-border: none;
-background: #111;
-color: white;
-padding: 13px 20px;
-border-radius: 6px;
-font-size: 16px;
-font-weight: bold;
-cursor: pointer;
+    border: none;
+    background: #111;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 button:hover {
-background: #333;
+    background: #333;
 }
 
 .add-button {
-margin-top: 10px;
+    margin-top: 10px;
 }
 
 .remove-button {
-background: #777;
-padding: 8px 12px;
-font-size: 14px;
+    background: #777;
+    padding: 8px 12px;
+    font-size: 14px;
 }
 
 .remove-button:hover {
-background: #555;
+    background: #555;
 }
 
 .income-row,
 .expense-row {
-border: 1px solid #ddd;
-border-radius: 8px;
-padding: 15px;
-margin-bottom: 12px;
-background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #fafafa;
 }
 
 .row-top {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
 }
 
 .row-title {
-font-weight: bold;
-font-size: 17px;
+    font-weight: bold;
+    font-size: 17px;
 }
 
 .summary {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
 
 .summary-box {
-background: #f3f3f3;
-border: 1px solid #ddd;
-border-radius: 8px;
-padding: 20px 10px;
-text-align: center;
+    background: #f3f3f3;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px 10px;
+    text-align: center;
 }
 
 .summary-box span {
-display: block;
-font-size: 14px;
-color: #666;
-margin-bottom: 5px;
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
 }
 
 .summary-box strong {
-display: block;
-font-size: 25px;
+    display: block;
+    font-size: 25px;
 }
 
 .balance-card {
-text-align: center;
+    text-align: center;
 }
 
 .balance {
-font-size: clamp(36px, 9vw, 65px);
-font-weight: bold;
-margin: 10px 0;
+    font-size: clamp(36px, 9vw, 65px);
+    font-weight: bold;
+    margin: 10px 0;
 }
 
 .balance-label {
-font-size: 18px;
-color: #666;
+    font-size: 18px;
+    color: #666;
 }
 
 .positive {
-color: #176b2c;
+    color: #176b2c;
 }
 
 .negative {
-color: #a00000;
+    color: #a00000;
 }
 
 .neutral {
-color: #222;
+    color: #222;
 }
 
 .breakdown {
-margin-top: 20px;
+    margin-top: 20px;
 }
 
 .breakdown-row {
-display: flex;
-justify-content: space-between;
-padding: 10px 0;
-border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
 }
 
 .breakdown-row:last-child {
-border-bottom: none;
+    border-bottom: none;
 }
 
 .note {
-background: #f3f3f3;
-border-left: 4px solid #111;
-padding: 12px;
-margin-top: 15px;
-font-size: 14px;
+    background: #f3f3f3;
+    border-left: 4px solid #111;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 14px;
 }
 
 footer {
-background: #111;
-color: white;
-text-align: center;
-padding: 20px 15px;
-margin-top: 40px;
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px 15px;
+    margin-top: 40px;
 }
 
 @media (max-width: 650px) {
-.form-row {
-grid-template-columns: 1fr;
-}
+    .form-row {
+        grid-template-columns: 1fr;
+    }
 
-.summary {
-grid-template-columns: 1fr;
-}
+    .summary {
+        grid-template-columns: 1fr;
+    }
 
-.card {
-padding: 20px 15px;
-}
+    .card {
+        padding: 20px 15px;
+    }
 
-.row-top {
-align-items: flex-start;
-gap: 10px;
-}
+    .row-top {
+        align-items: flex-start;
+        gap: 10px;
+    }
 }
 </style>
 </head>
@@ -259,186 +259,186 @@ gap: 10px;
 <body>
 
 <header>
-<h1>Income &amp; Expenditure</h1>
-<p>Calculate your income, spending and available money</p>
+    <h1>Income &amp; Expenditure</h1>
+    <p>Calculate your income, spending and available money</p>
 </header>
 
 <div class="container">
 
-<!-- WAGES -->
-<div class="card">
-<h2>Wages</h2>
+    <!-- WAGES -->
+    <div class="card">
+        <h2>Wages</h2>
 
-<p class="description">
-Enter your hourly rate and the hours you normally work.
-</p>
+        <p class="description">
+            Enter your hourly rate and the hours you normally work.
+        </p>
 
-<div class="form-row">
-<div class="field">
-<label for="hourlyRate">Hourly Rate (£)</label>
-<input
-type="number"
-id="hourlyRate"
-min="0"
-step="0.01"
-value="15"
-oninput="calculate()">
-</div>
+        <div class="form-row">
+            <div class="field">
+                <label for="hourlyRate">Hourly Rate (£)</label>
+                <input
+                    type="number"
+                    id="hourlyRate"
+                    min="0"
+                    step="0.01"
+                    value="15"
+                    oninput="calculate()">
+            </div>
 
-<div class="field">
-<label for="hoursPerWeek">Hours Per Week</label>
-<input
-type="number"
-id="hoursPerWeek"
-min="0"
-step="0.25"
-value="40"
-oninput="calculate()">
-</div>
-</div>
+            <div class="field">
+                <label for="hoursPerWeek">Hours Per Week</label>
+                <input
+                    type="number"
+                    id="hoursPerWeek"
+                    min="0"
+                    step="0.25"
+                    value="40"
+                    oninput="calculate()">
+            </div>
+        </div>
 
-<div class="form-row">
-<div class="field">
-<label for="weeksPerYear">Weeks Worked Per Year</label>
-<input
-type="number"
-id="weeksPerYear"
-min="0"
-max="52"
-step="1"
-value="52"
-oninput="calculate()">
-</div>
+        <div class="form-row">
+            <div class="field">
+                <label for="weeksPerYear">Weeks Worked Per Year</label>
+                <input
+                    type="number"
+                    id="weeksPerYear"
+                    min="0"
+                    max="52"
+                    step="1"
+                    value="52"
+                    oninput="calculate()">
+            </div>
 
-<div class="field">
-<label for="tax">Tax / Deductions (%)</label>
-<input
-type="number"
-id="tax"
-min="0"
-max="100"
-step="0.01"
-value="0"
-oninput="calculate()">
-</div>
-</div>
+            <div class="field">
+                <label for="tax">Tax / Deductions (%)</label>
+                <input
+                    type="number"
+                    id="tax"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    value="0"
+                    oninput="calculate()">
+            </div>
+        </div>
 
-<div class="summary">
-<div class="summary-box">
-<span>Weekly Gross</span>
-<strong id="weeklyGross">£0.00</strong>
-</div>
+        <div class="summary">
+            <div class="summary-box">
+                <span>Weekly Gross</span>
+                <strong id="weeklyGross">£0.00</strong>
+            </div>
 
-<div class="summary-box">
-<span>Monthly Gross</span>
-<strong id="monthlyGross">£0.00</strong>
-</div>
+            <div class="summary-box">
+                <span>Monthly Gross</span>
+                <strong id="monthlyGross">£0.00</strong>
+            </div>
 
-<div class="summary-box">
-<span>Monthly Take Home</span>
-<strong id="monthlyNet">£0.00</strong>
-</div>
-</div>
+            <div class="summary-box">
+                <span>Monthly Take Home</span>
+                <strong id="monthlyNet">£0.00</strong>
+            </div>
+        </div>
 
-<div class="note">
-Monthly income is calculated using your annual income divided by 12,
-so the calculation remains accurate even when there are 4 or 5 weeks
-in a particular month.
-</div>
-</div>
-
-
-<!-- OTHER INCOME -->
-<div class="card">
-<h2>Other Income</h2>
-
-<p class="description">
-Add any other regular income you receive.
-</p>
-
-<div id="incomeList"></div>
-
-<button type="button" class="add-button" onclick="addIncome()">
-+ Add Other Income
-</button>
-</div>
+        <div class="note">
+            Monthly income is calculated using your annual income divided by 12,
+            so the calculation remains accurate even when there are 4 or 5 weeks
+            in a particular month.
+        </div>
+    </div>
 
 
-<!-- EXPENDITURE -->
-<div class="card">
-<h2>Expenditure</h2>
+    <!-- OTHER INCOME -->
+    <div class="card">
+        <h2>Other Income</h2>
 
-<p class="description">
-Add your regular expenses. Each expense can be entered weekly,
-monthly or yearly.
-</p>
+        <p class="description">
+            Add any other regular income you receive.
+        </p>
 
-<div id="expenseList"></div>
+        <div id="incomeList"></div>
 
-<button type="button" class="add-button" onclick="addExpense()">
-+ Add Expense
-</button>
-</div>
+        <button type="button" class="add-button" onclick="addIncome()">
+            + Add Other Income
+        </button>
+    </div>
 
 
-<!-- RESULTS -->
-<div class="card balance-card">
+    <!-- EXPENDITURE -->
+    <div class="card">
+        <h2>Expenditure</h2>
 
-<h2>Monthly Balance</h2>
+        <p class="description">
+            Add your regular expenses. Each expense can be entered weekly,
+            monthly or yearly.
+        </p>
 
-<div id="balance" class="balance neutral">
-£0.00
-</div>
+        <div id="expenseList"></div>
 
-<div id="balanceLabel" class="balance-label">
-Add your income and expenditure above
-</div>
+        <button type="button" class="add-button" onclick="addExpense()">
+            + Add Expense
+        </button>
+    </div>
 
-<div class="summary" style="margin-top:25px;">
 
-<div class="summary-box">
-<span>Total Monthly Income</span>
-<strong id="totalIncome">£0.00</strong>
-</div>
+    <!-- RESULTS -->
+    <div class="card balance-card">
 
-<div class="summary-box">
-<span>Total Monthly Expenditure</span>
-<strong id="totalExpenses">£0.00</strong>
-</div>
+        <h2>Monthly Balance</h2>
 
-<div class="summary-box">
-<span>Percentage Spent</span>
-<strong id="percentageSpent">0%</strong>
-</div>
+        <div id="balance" class="balance neutral">
+            £0.00
+        </div>
 
-</div>
+        <div id="balanceLabel" class="balance-label">
+            Add your income and expenditure above
+        </div>
 
-<div class="breakdown">
+        <div class="summary" style="margin-top:25px;">
 
-<div class="breakdown-row">
-<span>Monthly Income</span>
-<strong id="breakdownIncome">£0.00</strong>
-</div>
+            <div class="summary-box">
+                <span>Total Monthly Income</span>
+                <strong id="totalIncome">£0.00</strong>
+            </div>
 
-<div class="breakdown-row">
-<span>Monthly Expenditure</span>
-<strong id="breakdownExpenses">£0.00</strong>
-</div>
+            <div class="summary-box">
+                <span>Total Monthly Expenditure</span>
+                <strong id="totalExpenses">£0.00</strong>
+            </div>
 
-<div class="breakdown-row">
-<span>Money Left</span>
-<strong id="breakdownBalance">£0.00</strong>
-</div>
+            <div class="summary-box">
+                <span>Percentage Spent</span>
+                <strong id="percentageSpent">0%</strong>
+            </div>
 
-</div>
+        </div>
 
-</div>
+        <div class="breakdown">
+
+            <div class="breakdown-row">
+                <span>Monthly Income</span>
+                <strong id="breakdownIncome">£0.00</strong>
+            </div>
+
+            <div class="breakdown-row">
+                <span>Monthly Expenditure</span>
+                <strong id="breakdownExpenses">£0.00</strong>
+            </div>
+
+            <div class="breakdown-row">
+                <span>Money Left</span>
+                <strong id="breakdownBalance">£0.00</strong>
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
 
 <footer>
-Timber Craft Works
+    Timber Craft Works
 </footer>
 
 
@@ -449,420 +449,420 @@ let expenseCounter = 0;
 
 
 /* -----------------------------
-FORMAT MONEY
+   FORMAT MONEY
 ----------------------------- */
 
 function money(value) {
-return "£" + value.toFixed(2);
+    return "£" + value.toFixed(2);
 }
 
 
 /* -----------------------------
-ADD OTHER INCOME
+   ADD OTHER INCOME
 ----------------------------- */
 
 function addIncome() {
 
-incomeCounter++;
+    incomeCounter++;
 
-const list = document.getElementById("incomeList");
+    const list = document.getElementById("incomeList");
 
-const div = document.createElement("div");
+    const div = document.createElement("div");
 
-div.className = "income-row";
+    div.className = "income-row";
 
-div.id = "income-" + incomeCounter;
+    div.id = "income-" + incomeCounter;
 
-div.innerHTML = `
+    div.innerHTML = `
 
-<div class="row-top">
+        <div class="row-top">
 
-<div class="row-title">
-Other Income
-</div>
+            <div class="row-title">
+                Other Income
+            </div>
 
-<button
-type="button"
-class="remove-button"
-onclick="removeIncome(${incomeCounter})">
-Remove
-</button>
+            <button
+                type="button"
+                class="remove-button"
+                onclick="removeIncome(${incomeCounter})">
+                Remove
+            </button>
 
-</div>
+        </div>
 
-<div class="form-row">
+        <div class="form-row">
 
-<div class="field">
+            <div class="field">
 
-<label>Description</label>
+                <label>Description</label>
 
-<input
-type="text"
-class="income-description"
-placeholder="e.g. Pension, benefits, second job"
-oninput="calculate()">
+                <input
+                    type="text"
+                    class="income-description"
+                    placeholder="e.g. Pension, benefits, second job"
+                    oninput="calculate()">
 
-</div>
+            </div>
 
-<div class="field">
+            <div class="field">
 
-<label>Amount (£)</label>
+                <label>Amount (£)</label>
 
-<input
-type="number"
-class="income-amount"
-min="0"
-step="0.01"
-value="0"
-oninput="calculate()">
+                <input
+                    type="number"
+                    class="income-amount"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    oninput="calculate()">
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-<div class="field">
+        <div class="field">
 
-<label>Payment Frequency</label>
+            <label>Payment Frequency</label>
 
-<select
-class="income-frequency"
-onchange="calculate()">
+            <select
+                class="income-frequency"
+                onchange="calculate()">
 
-<option value="weekly">Weekly</option>
-<option value="monthly" selected>Monthly</option>
-<option value="yearly">Yearly</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly</option>
 
-</select>
+            </select>
 
-</div>
+        </div>
 
-`;
+    `;
 
-list.appendChild(div);
+    list.appendChild(div);
 
-calculate();
+    calculate();
 }
 
 
 /* -----------------------------
-REMOVE OTHER INCOME
+   REMOVE OTHER INCOME
 ----------------------------- */
 
 function removeIncome(id) {
 
-const item = document.getElementById("income-" + id);
+    const item = document.getElementById("income-" + id);
 
-if (item) {
-item.remove();
-}
+    if (item) {
+        item.remove();
+    }
 
-calculate();
+    calculate();
 }
 
 
 /* -----------------------------
-ADD EXPENSE
+   ADD EXPENSE
 ----------------------------- */
 
 function addExpense() {
 
-expenseCounter++;
+    expenseCounter++;
 
-const list = document.getElementById("expenseList");
+    const list = document.getElementById("expenseList");
 
-const div = document.createElement("div");
+    const div = document.createElement("div");
 
-div.className = "expense-row";
+    div.className = "expense-row";
 
-div.id = "expense-" + expenseCounter;
+    div.id = "expense-" + expenseCounter;
 
-div.innerHTML = `
+    div.innerHTML = `
 
-<div class="row-top">
+        <div class="row-top">
 
-<div class="row-title">
-Expense
-</div>
+            <div class="row-title">
+                Expense
+            </div>
 
-<button
-type="button"
-class="remove-button"
-onclick="removeExpense(${expenseCounter})">
-Remove
-</button>
+            <button
+                type="button"
+                class="remove-button"
+                onclick="removeExpense(${expenseCounter})">
+                Remove
+            </button>
 
-</div>
+        </div>
 
-<div class="form-row">
+        <div class="form-row">
 
-<div class="field">
+            <div class="field">
 
-<label>Description</label>
+                <label>Description</label>
 
-<input
-type="text"
-class="expense-description"
-placeholder="e.g. Rent, electric, food, fuel"
-oninput="calculate()">
+                <input
+                    type="text"
+                    class="expense-description"
+                    placeholder="e.g. Rent, electric, food, fuel"
+                    oninput="calculate()">
 
-</div>
+            </div>
 
-<div class="field">
+            <div class="field">
 
-<label>Amount (£)</label>
+                <label>Amount (£)</label>
 
-<input
-type="number"
-class="expense-amount"
-min="0"
-step="0.01"
-value="0"
-oninput="calculate()">
+                <input
+                    type="number"
+                    class="expense-amount"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    oninput="calculate()">
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-<div class="field">
+        <div class="field">
 
-<label>Payment Frequency</label>
+            <label>Payment Frequency</label>
 
-<select
-class="expense-frequency"
-onchange="calculate()">
+            <select
+                class="expense-frequency"
+                onchange="calculate()">
 
-<option value="weekly">Weekly</option>
-<option value="monthly" selected>Monthly</option>
-<option value="yearly">Yearly</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly</option>
 
-</select>
+            </select>
 
-</div>
+        </div>
 
-`;
+    `;
 
-list.appendChild(div);
+    list.appendChild(div);
 
-calculate();
+    calculate();
 }
 
 
 /* -----------------------------
-REMOVE EXPENSE
+   REMOVE EXPENSE
 ----------------------------- */
 
 function removeExpense(id) {
 
-const item = document.getElementById("expense-" + id);
+    const item = document.getElementById("expense-" + id);
 
-if (item) {
-item.remove();
-}
+    if (item) {
+        item.remove();
+    }
 
-calculate();
+    calculate();
 }
 
 
 /* -----------------------------
-CONVERT TO MONTHLY
+   CONVERT TO MONTHLY
 ----------------------------- */
 
 function toMonthly(amount, frequency) {
 
-if (!amount || amount < 0) {
-return 0;
-}
+    if (!amount || amount < 0) {
+        return 0;
+    }
 
-if (frequency === "weekly") {
-return amount * 52 / 12;
-}
+    if (frequency === "weekly") {
+        return amount * 52 / 12;
+    }
 
-if (frequency === "yearly") {
-return amount / 12;
-}
+    if (frequency === "yearly") {
+        return amount / 12;
+    }
 
-return amount;
+    return amount;
 }
 
 
 /* -----------------------------
-MAIN CALCULATION
+   MAIN CALCULATION
 ----------------------------- */
 
 function calculate() {
 
-/* WAGES */
+    /* WAGES */
 
-const hourlyRate =
-parseFloat(document.getElementById("hourlyRate").value) || 0;
+    const hourlyRate =
+        parseFloat(document.getElementById("hourlyRate").value) || 0;
 
-const hoursPerWeek =
-parseFloat(document.getElementById("hoursPerWeek").value) || 0;
+    const hoursPerWeek =
+        parseFloat(document.getElementById("hoursPerWeek").value) || 0;
 
-const weeksPerYear =
-parseFloat(document.getElementById("weeksPerYear").value) || 0;
+    const weeksPerYear =
+        parseFloat(document.getElementById("weeksPerYear").value) || 0;
 
-const tax =
-parseFloat(document.getElementById("tax").value) || 0;
+    const tax =
+        parseFloat(document.getElementById("tax").value) || 0;
 
 
-const weeklyGross =
-hourlyRate * hoursPerWeek;
+    const weeklyGross =
+        hourlyRate * hoursPerWeek;
 
-const annualGross =
-weeklyGross * weeksPerYear;
+    const annualGross =
+        weeklyGross * weeksPerYear;
 
-const monthlyGross =
-annualGross / 12;
+    const monthlyGross =
+        annualGross / 12;
 
-const monthlyNet =
-monthlyGross * (1 - tax / 100);
+    const monthlyNet =
+        monthlyGross * (1 - tax / 100);
 
 
-document.getElementById("weeklyGross").textContent =
-money(weeklyGross);
+    document.getElementById("weeklyGross").textContent =
+        money(weeklyGross);
 
-document.getElementById("monthlyGross").textContent =
-money(monthlyGross);
+    document.getElementById("monthlyGross").textContent =
+        money(monthlyGross);
 
-document.getElementById("monthlyNet").textContent =
-money(monthlyNet);
+    document.getElementById("monthlyNet").textContent =
+        money(monthlyNet);
 
 
-/* OTHER INCOME */
+    /* OTHER INCOME */
 
-let otherIncome = 0;
+    let otherIncome = 0;
 
-const incomeRows =
-document.querySelectorAll(".income-row");
+    const incomeRows =
+        document.querySelectorAll(".income-row");
 
-incomeRows.forEach(function(row) {
+    incomeRows.forEach(function(row) {
 
-const amount =
-parseFloat(
-row.querySelector(".income-amount").value
-) || 0;
+        const amount =
+            parseFloat(
+                row.querySelector(".income-amount").value
+            ) || 0;
 
-const frequency =
-row.querySelector(".income-frequency").value;
+        const frequency =
+            row.querySelector(".income-frequency").value;
 
-otherIncome +=
-toMonthly(amount, frequency);
+        otherIncome +=
+            toMonthly(amount, frequency);
 
-});
+    });
 
 
-/* TOTAL INCOME */
+    /* TOTAL INCOME */
 
-const totalIncome =
-monthlyNet + otherIncome;
+    const totalIncome =
+        monthlyNet + otherIncome;
 
 
-/* EXPENDITURE */
+    /* EXPENDITURE */
 
-let totalExpenses = 0;
+    let totalExpenses = 0;
 
-const expenseRows =
-document.querySelectorAll(".expense-row");
+    const expenseRows =
+        document.querySelectorAll(".expense-row");
 
-expenseRows.forEach(function(row) {
+    expenseRows.forEach(function(row) {
 
-const amount =
-parseFloat(
-row.querySelector(".expense-amount").value
-) || 0;
+        const amount =
+            parseFloat(
+                row.querySelector(".expense-amount").value
+            ) || 0;
 
-const frequency =
-row.querySelector(".expense-frequency").value;
+        const frequency =
+            row.querySelector(".expense-frequency").value;
 
-totalExpenses +=
-toMonthly(amount, frequency);
+        totalExpenses +=
+            toMonthly(amount, frequency);
 
-});
+    });
 
 
-/* BALANCE */
+    /* BALANCE */
 
-const balance =
-totalIncome - totalExpenses;
+    const balance =
+        totalIncome - totalExpenses;
 
 
-/* PERCENTAGE SPENT */
+    /* PERCENTAGE SPENT */
 
-let percentageSpent = 0;
+    let percentageSpent = 0;
 
-if (totalIncome > 0) {
+    if (totalIncome > 0) {
 
-percentageSpent =
-(totalExpenses / totalIncome) * 100;
+        percentageSpent =
+            (totalExpenses / totalIncome) * 100;
 
-}
+    }
 
 
-/* DISPLAY */
+    /* DISPLAY */
 
-document.getElementById("totalIncome").textContent =
-money(totalIncome);
+    document.getElementById("totalIncome").textContent =
+        money(totalIncome);
 
-document.getElementById("totalExpenses").textContent =
-money(totalExpenses);
+    document.getElementById("totalExpenses").textContent =
+        money(totalExpenses);
 
-document.getElementById("percentageSpent").textContent =
-percentageSpent.toFixed(1) + "%";
+    document.getElementById("percentageSpent").textContent =
+        percentageSpent.toFixed(1) + "%";
 
 
-document.getElementById("breakdownIncome").textContent =
-money(totalIncome);
+    document.getElementById("breakdownIncome").textContent =
+        money(totalIncome);
 
-document.getElementById("breakdownExpenses").textContent =
-money(totalExpenses);
+    document.getElementById("breakdownExpenses").textContent =
+        money(totalExpenses);
 
-document.getElementById("breakdownBalance").textContent =
-money(balance);
+    document.getElementById("breakdownBalance").textContent =
+        money(balance);
 
 
-const balanceElement =
-document.getElementById("balance");
+    const balanceElement =
+        document.getElementById("balance");
 
-const balanceLabel =
-document.getElementById("balanceLabel");
+    const balanceLabel =
+        document.getElementById("balanceLabel");
 
 
-balanceElement.textContent =
-money(balance);
+    balanceElement.textContent =
+        money(balance);
 
 
-balanceElement.classList.remove(
-"positive",
-"negative",
-"neutral"
-);
+    balanceElement.classList.remove(
+        "positive",
+        "negative",
+        "neutral"
+    );
 
 
-if (balance > 0) {
+    if (balance > 0) {
 
-balanceElement.classList.add("positive");
+        balanceElement.classList.add("positive");
 
-balanceLabel.textContent =
-"You have this much money left each month.";
+        balanceLabel.textContent =
+            "You have this much money left each month.";
 
-}
-else if (balance < 0) {
+    }
+    else if (balance < 0) {
 
-balanceElement.classList.add("negative");
+        balanceElement.classList.add("negative");
 
-balanceLabel.textContent =
-"You are spending more than your monthly income.";
+        balanceLabel.textContent =
+            "You are spending more than your monthly income.";
 
-}
-else {
+    }
+    else {
 
-balanceElement.classList.add("neutral");
+        balanceElement.classList.add("neutral");
 
-balanceLabel.textContent =
-"Your income and expenditure are exactly balanced.";
+        balanceLabel.textContent =
+            "Your income and expenditure are exactly balanced.";
 
-}
+    }
 
 }
 
@@ -875,3 +875,4 @@ calculate();
 
 </body>
 </html>
+
