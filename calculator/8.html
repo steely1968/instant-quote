@@ -22,13 +22,15 @@ h2{font-size:23px;margin-bottom:12px}
 .step{display:none}
 .step.active{display:block}
 label{display:block;font-weight:bold;margin:17px 0 7px}
-input,select{width:100%;padding:14px;border:1px solid #ccc;
+input{width:100%;padding:14px;border:1px solid #ccc;
 border-radius:7px;font-size:16px;background:white}
 .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bedroom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .choice{border:2px solid #ddd;padding:15px;border-radius:8px;
 cursor:pointer;text-align:center;font-weight:bold;background:white}
 .choice.selected{border-color:#159b72;background:#eaf8f2;color:#08744e}
 .choice small{display:block;font-weight:normal;margin-top:5px;color:#666}
+.bedroom-grid .choice{font-size:22px;padding:18px}
 .check{display:flex;align-items:center;gap:10px;margin:17px 0}
 .check input{width:20px;height:20px}
 .check label{margin:0;font-weight:normal}
@@ -53,6 +55,7 @@ border-radius:8px;color:#08744e;margin-top:15px}
 .card{padding:19px}
 header h1{font-size:25px}
 .choice-grid{grid-template-columns:1fr 1fr}
+.bedroom-grid .choice{padding:16px 8px}
 .buttons button{padding:14px 9px}
 }
 </style>
@@ -97,22 +100,16 @@ header h1{font-size:25px}
 <div class="choice" onclick="choose(this,'property','Other')">Other</div>
 </div>
 
-<label>Number of bedrooms</label>
-<select id="bedrooms">
-<option value="1">1 bedroom</option>
-<option value="2">2 bedrooms</option>
-<option value="3" selected>3 bedrooms</option>
-<option value="4">4 bedrooms</option>
-<option value="5">5 bedrooms</option>
-<option value="6">6+ bedrooms</option>
-</select>
+<label>How many bedrooms?</label>
 
-<label>Number of floors</label>
-<select id="floors">
-<option value="1">1 floor</option>
-<option value="2" selected>2 floors</option>
-<option value="3">3 floors</option>
-</select>
+<div class="bedroom-grid">
+<div class="choice" onclick="choose(this,'bedrooms','1')">1</div>
+<div class="choice" onclick="choose(this,'bedrooms','2')">2</div>
+<div class="choice selected" onclick="choose(this,'bedrooms','3')">3</div>
+<div class="choice" onclick="choose(this,'bedrooms','4')">4</div>
+<div class="choice" onclick="choose(this,'bedrooms','5')">5</div>
+<div class="choice" onclick="choose(this,'bedrooms','6')">6</div>
+</div>
 
 <div class="buttons">
 <button class="back" onclick="nextStep(2,-1)">Back</button>
@@ -253,7 +250,6 @@ Please press Send to submit your enquiry.
 const PRICES = {
 minimum: 10,
 bedroom: 2,
-floor: 2,
 conservatory: 4,
 fascia: 65,
 gutters: 65,
@@ -269,6 +265,7 @@ let currentStep = 1;
 
 let selections = {
 property: "Detached",
+bedrooms: "3",
 windows: "Yes",
 frequency: "4"
 };
@@ -309,8 +306,7 @@ window.scrollTo({top:0,behavior:'smooth'});
 
 function calculate(){
 
-let bedrooms=Number(document.getElementById('bedrooms').value);
-let floors=Number(document.getElementById('floors').value);
+let bedrooms=Number(selections.bedrooms);
 
 let lines=[];
 let total=0;
@@ -318,8 +314,7 @@ let total=0;
 if(selections.windows==='Yes'){
 
 let windowPrice=PRICES.minimum+
-((bedrooms-1)*PRICES.bedroom)+
-((floors-1)*PRICES.floor);
+((bedrooms-1)*PRICES.bedroom);
 
 if(document.getElementById('conservatory').checked){
 windowPrice+=PRICES.conservatory;
@@ -376,6 +371,10 @@ details.innerHTML+=`
 <strong>${selections.property}</strong>
 </div>
 <div class="summary-row">
+<span>Bedrooms</span>
+<strong>${selections.bedrooms}</strong>
+</div>
+<div class="summary-row">
 <span>Postcode</span>
 <strong>${document.getElementById('postcode').value.toUpperCase()}</strong>
 </div>
@@ -402,8 +401,7 @@ Address: ${document.getElementById('address').value}
 Postcode: ${document.getElementById('postcode').value}
 
 Property: ${selections.property}
-Bedrooms: ${document.getElementById('bedrooms').value}
-Floors: ${document.getElementById('floors').value}
+Bedrooms: ${selections.bedrooms}
 
 Window cleaning: ${selections.windows}
 Conservatory: ${document.getElementById('conservatory').checked?'Yes':'No'}
@@ -444,10 +442,9 @@ if(!validateDetails())return;
 
 let message=getEnquiry();
 
-let smsURL='sms:'+BUSINESS_NUMBER+'?body='+encodeURIComponent(message);
+// iPhone and Android SMS link
+let smsURL='sms:'+BUSINESS_NUMBER+'?&body='+encodeURIComponent(message);
 
-// iOS uses &body, Android generally uses ?body.
-// The standard sms: link is used for broad mobile compatibility.
 window.location.href=smsURL;
 
 }
@@ -477,3 +474,4 @@ document.getElementById('success').style.display='block';
 
 </body>
 </html>
+
