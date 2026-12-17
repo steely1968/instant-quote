@@ -1,1 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Instant Window Cleaning Quote</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f3f3;color:#222}
+header{background:#111;color:white;text-align:center;padding:28px 15px}
+header h1{font-size:29px;letter-spacing:1px}
+header p{margin-top:8px;color:#ccc}
+.container{max-width:750px;margin:25px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #00000012;margin-bottom:18px}
+h2{font-size:23px;margin-bottom:12px}
+.intro{color:#666;margin-bottom:22px;line-height:1.5}
+.progress{height:7px;background:#ddd;border-radius:10px;margin-bottom:22px}
+.progress div{height:7px;background:#159b72;border-radius:10px;width:16.6%;transition:.3s}
+.step{display:none}
+.step.active{display:block}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:7px;font-size:16px;background:white}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bedroom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choice{border:2px solid #ddd;padding:15px;border-radius:8px;cursor:pointer;text-align:center;font-weight:bold;background:white;user-select:none}
+.choice.selected{border-color:#159b72;background:#eaf8f2;color:#08744e}
+.choice small{display:block;font-weight:normal;margin-top:5px;color:#666}
+.bedroom-grid .choice{font-size:22px;padding:18px}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{border:2px solid #ddd;padding:18px 10px;border-radius:9px;cursor:pointer;text-align:center;background:white;font-weight:bold}
+.service.selected{border-color:#159b72;background:#eaf8f2;color:#08744e}
+.service small{display:block;font-weight:normal;margin-top:6px;color:#666}
+.buttons{display:flex;gap:10px;margin-top:25px}
+button{border:0;padding:15px;border-radius:7px;font-size:16px;font-weight:bold;cursor:pointer}
+.next{background:#159b72;color:white;flex:1}
+.back{background:#ddd;color:#222;min-width:100px}
+.sms{background:#159b72;color:white;width:100%;margin-top:15px}
+.copy{background:#333;color:white;width:100%;margin-top:10px}
+button:hover{opacity:.9}
+.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;gap:12px}
+.total{font-size:25px;color:#159b72;font-weight:bold;margin-top:18px}
+.section-heading{font-weight:bold;font-size:17px;margin-top:22px;padding-bottom:8px;border-bottom:2px solid #eee}
+.note{font-size:13px;color:#777;margin-top:12px;line-height:1.5}
+footer{background:#111;color:#ccc;text-align:center;padding:25px;margin-top:35px;font-size:13px}
+.success{display:none;background:#eaf8f2;padding:15px;border-radius:8px;color:#08744e;margin-top:15px;line-height:1.6}
+.confirmation{display:none;text-align:center;padding:15px 0}
+.confirmation-icon{width:75px;height:75px;background:#eaf8f2;color:#08744e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:bold;margin:0 auto 20px}
+.confirmation h2{color:#08744e;font-size:27px}
+.confirmation-message{line-height:1.7;color:#555;margin:15px 0 22px}
+.confirmation-box{background:#f7f7f7;border-radius:9px;padding:18px;text-align:left;margin-top:20px}
+.confirmation-box h3{margin-bottom:12px}
+.confirmation-box p{padding:7px 0;border-bottom:1px solid #e5e5e5;line-height:1.5}
+.confirmation-total{font-size:22px;font-weight:bold;color:#159b72;margin-top:15px}
+@media(max-width:500px){
+.container{padding:10px;margin:12px auto}
+.card{padding:19px}
+header h1{font-size:25px}
+.choice-grid,.service-grid{grid-template-columns:1fr 1fr}
+.bedroom-grid .choice{padding:16px 8px}
+.buttons button{padding:14px 9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>YOUR WINDOW CLEANING</h1>
+<p>Professional cleaning at a price you'll love</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<div class="progress" id="progressContainer">
+<div id="progress"></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+<h2>Where is your property?</h2>
+<p class="intro">Enter your postcode to start your instant quote.</p>
+<label>Property postcode</label>
+<input id="postcode" placeholder="e.g. DN6 0AA" maxlength="10">
+<div class="buttons">
+<button class="next" onclick="nextStep(1)">Get Started →</button>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+<h2>Tell us about your property</h2>
+<p class="intro">Choose your property type.</p>
+
+<div class="choice-grid">
+<div class="choice selected" onclick="choose(this,'property','Detached')">Detached</div>
+<div class="choice" onclick="choose(this,'property','Semi-detached')">Semi-detached</div>
+<div class="choice" onclick="choose(this,'property','Terraced')">Terraced</div>
+<div class="choice" onclick="choose(this,'property','Bungalow')">Bungalow</div>
+<div class="choice" onclick="choose(this,'property','Flat')">Flat</div>
+<div class="choice" onclick="choose(this,'property','Other')">Other</div>
+</div>
+
+<label>How many bedrooms?</label>
+<div class="bedroom-grid">
+<div class="choice" onclick="choose(this,'bedrooms','1')">1</div>
+<div class="choice" onclick="choose(this,'bedrooms','2')">2</div>
+<div class="choice selected" onclick="choose(this,'bedrooms','3')">3</div>
+<div class="choice" onclick="choose(this,'bedrooms','4')">4</div>
+<div class="choice" onclick="choose(this,'bedrooms','5')">5</div>
+<div class="choice" onclick="choose(this,'bedrooms','6')">6</div>
+</div>
+
+<div class="buttons">
+<button class="back" onclick="nextStep(2,-1)">Back</button>
+<button class="next" onclick="nextStep(2)">Continue →</button>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+<h2>Window cleaning</h2>
+<p class="intro">Does your property have a conservatory?</p>
+
+<div class="choice-grid">
+<div class="choice selected" onclick="choose(this,'conservatory','No')">NO</div>
+<div class="choice" onclick="choose(this,'conservatory','Yes')">YES</div>
+</div>
+
+<p class="note">If you select YES, your conservatory will be included with your regular window cleaning service.</p>
+
+<div class="buttons">
+<button class="back" onclick="nextStep(3,-1)">Back</button>
+<button class="next" onclick="nextStep(3)">Continue →</button>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step4">
+<h2>Additional cleaning services</h2>
+<p class="intro">Would you like any of these additional one-off services?</p>
+
+<div class="service-grid">
+<div class="service" onclick="toggleService(this,'fascia')">
+Fascia & Soffit Cleaning
+<small>One-off service</small>
+</div>
+<div class="service" onclick="toggleService(this,'gutters')">
+Gutter Cleaning
+<small>One-off service</small>
+</div>
+</div>
+
+<div class="buttons">
+<button class="back" onclick="nextStep(4,-1)">Back</button>
+<button class="next" onclick="nextStep(4)">Continue →</button>
+</div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="step5">
+<h2>Window cleaning frequency</h2>
+<p class="intro">Choose how often you would like your windows and conservatory cleaned.</p>
+
+<div class="choice-grid">
+<div class="choice selected" onclick="choose(this,'frequency','4')">
+Every 4 weeks
+<small>Regular cleaning</small>
+</div>
+<div class="choice" onclick="choose(this,'frequency','8')">
+Every 8 weeks
+<small>Less frequent cleaning</small>
+</div>
+</div>
+
+<div class="buttons">
+<button class="back" onclick="nextStep(5,-1)">Back</button>
+<button class="next" onclick="nextStep(5)">See My Quote →</button>
+</div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" id="step6">
+<h2>Your estimated quote</h2>
+<p class="intro">Here is your estimated cleaning price.</p>
+
+<div id="quoteDetails"></div>
+<div class="total" id="total"></div>
+
+<p class="note">
+Window and conservatory cleaning are regular services. Fascia and gutter cleaning are one-off services. Final prices are subject to confirmation.
+</p>
+
+<div class="buttons">
+<button class="back" onclick="nextStep(6,-1)">Back</button>
+<button class="next" onclick="nextStep(6)">Continue →</button>
+</div>
+</div>
+
+<!-- STEP 7 -->
+<div class="step" id="step7">
+<h2>Almost there!</h2>
+<p class="intro">Enter your details to send your quote enquiry by text.</p>
+
+<label>Your name</label>
+<input id="customerName" placeholder="Full name">
+
+<label>Email address</label>
+<input id="email" type="email" placeholder="Email address">
+
+<label>Contact telephone</label>
+<input id="phone" type="tel" placeholder="Telephone number">
+
+<label>Property address</label>
+<input id="address" placeholder="House number and street">
+
+<label>Any additional information?</label>
+<input id="extra" placeholder="Optional information">
+
+<button class="sms" onclick="sendText()">Send Quote by Text</button>
+<button class="copy" onclick="copyEnquiry()">Copy Enquiry Details</button>
+
+<div class="success" id="success">
+Your enquiry details have been copied. You can now paste them into a message.
+</div>
+
+<div class="buttons">
+<button class="back" onclick="nextStep(7,-1)">Back</button>
+</div>
+
+<p class="note">Your messaging app will open with your enquiry ready to send. Please press Send to submit.</p>
+</div>
+
+<!-- CONFIRMATION SCREEN -->
+<div class="confirmation" id="confirmation">
+<div class="confirmation-icon">✓</div>
+<h2>Thank you!</h2>
+<p class="confirmation-message">
+Your quote enquiry has been prepared successfully.<br>
+Please make sure you have pressed SEND in your messaging app to submit it to us.
+</p>
+
+<div class="confirmation-box">
+<h3>Your enquiry summary</h3>
+<p><strong>Name:</strong> <span id="confirmName"></span></p>
+<p><strong>Mobile:</strong> <span id="confirmPhone"></span></p>
+<p><strong>Property:</strong> <span id="confirmProperty"></span></p>
+<p><strong>Postcode:</strong> <span id="confirmPostcode"></span></p>
+<p><strong>Services:</strong> <span id="confirmServices"></span></p>
+<p><strong>Frequency:</strong> <span id="confirmFrequency"></span></p>
+<div class="confirmation-total" id="confirmTotal"></div>
+</div>
+
+<p class="confirmation-message">
+We appreciate your enquiry and will be in touch shortly to confirm your quote.
+</p>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>Professional Window Cleaning</p>
+<p style="margin-top:8px">Reliable • Affordable • Professional</p>
+<p style="margin-top:8px">Enquiries: 07735 873694</p>
+</footer>
+
+<script>
+
+// EDIT YOUR PRICES HERE
+
+const PRICES = {
+minimum: 10,
+bedroom: 2,
+conservatory: 4,
+fascia: 65,
+gutters: 65,
+eightWeeklyMultiplier: 1.20
+};
+
+const BUSINESS_NUMBER = "447735873694";
+
+let currentStep = 1;
+
+let selections = {
+property: "Detached",
+bedrooms: "3",
+conservatory: "No",
+fascia: false,
+gutters: false,
+frequency: "4"
+};
+
+function choose(element,key,value){
+let parent=element.parentElement;
+parent.querySelectorAll('.choice').forEach(c=>{
+c.classList.remove('selected');
+});
+element.classList.add('selected');
+selections[key]=value;
+updateQuote();
+}
+
+function toggleService(element,key){
+selections[key]=!selections[key];
+element.classList.toggle('selected',selections[key]);
+updateQuote();
+}
+
+function nextStep(step,direction=1){
+
+if(direction===1){
+if(step===1 && !document.getElementById('postcode').value.trim()){
+alert('Please enter your postcode.');
+return;
+}
+if(step===5){
+updateQuote();
+}
+}
+
+currentStep=step+direction;
+
+document.querySelectorAll('.step').forEach(s=>{
+s.classList.remove('active');
+});
+
+document.getElementById('step'+currentStep).classList.add('active');
+
+document.getElementById('progress').style.width=
+(currentStep/7*100)+'%';
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function calculate(){
+
+let bedrooms=Number(selections.bedrooms);
+let windowPrice=PRICES.minimum+
+((bedrooms-1)*PRICES.bedroom);
+
+if(selections.conservatory==='Yes'){
+windowPrice+=PRICES.conservatory;
+}
+
+if(selections.frequency==='8'){
+windowPrice*=PRICES.eightWeeklyMultiplier;
+}
+
+let oneOffTotal=0;
+let lines=[];
+
+if(selections.fascia){
+lines.push({name:'Fascia & soffit cleaning',price:PRICES.fascia});
+oneOffTotal+=PRICES.fascia;
+}
+
+if(selections.gutters){
+lines.push({name:'Gutter cleaning',price:PRICES.gutters});
+oneOffTotal+=PRICES.gutters;
+}
+
+return {
+windowPrice,
+oneOffTotal,
+lines,
+total:windowPrice+oneOffTotal
+};
+}
+
+function updateQuote(){
+
+let result=calculate();
+let details=document.getElementById('quoteDetails');
+
+details.innerHTML=`
+<div class="summary-row"><span>Property type</span><strong>${selections.property}</strong></div>
+<div class="summary-row"><span>Bedrooms</span><strong>${selections.bedrooms}</strong></div>
+<div class="summary-row"><span>Postcode</span><strong>${document.getElementById('postcode').value.toUpperCase()}</strong></div>
+<div class="section-heading">Regular cleaning</div>
+<div class="summary-row"><span>Window cleaning</span><strong>Included</strong></div>
+<div class="summary-row"><span>Conservatory</span><strong>${selections.conservatory}</strong></div>
+<div class="summary-row"><span>Frequency</span><strong>Every ${selections.frequency} weeks</strong></div>
+<div class="summary-row"><span>Regular cleaning price</span><strong>£${result.windowPrice.toFixed(2)}</strong></div>
+`;
+
+if(result.oneOffTotal>0){
+details.innerHTML+=`<div class="section-heading">One-off services</div>`;
+result.lines.forEach(line=>{
+details.innerHTML+=`
+<div class="summary-row"><span>${line.name}</span><strong>£${line.price.toFixed(2)}</strong></div>`;
+});
+details.innerHTML+=`
+<div class="summary-row"><strong>One-off services total</strong><strong>£${result.oneOffTotal.toFixed(2)}</strong></div>`;
+}
+
+document.getElementById('total').innerHTML=
+'Total today: £'+result.total.toFixed(2)+
+`<div style="font-size:14px;color:#666;font-weight:normal;margin-top:8px">
+£${result.windowPrice.toFixed(2)} regular cleaning per visit
+${result.oneOffTotal>0?' + £'+result.oneOffTotal.toFixed(2)+' one-off services':''}
+</div>`;
+}
+
+function getEnquiry(){
+
+let result=calculate();
+
+let serviceList=result.lines.map(line=>
+`${line.name}: £${line.price.toFixed(2)} (One-off)`
+).join('\n');
+
+return `NEW WINDOW CLEANING QUOTE ENQUIRY
+
+Name: ${document.getElementById('customerName').value}
+Email: ${document.getElementById('email').value}
+Telephone: ${document.getElementById('phone').value}
+
+Property address: ${document.getElementById('address').value}
+Postcode: ${document.getElementById('postcode').value}
+
+Property type: ${selections.property}
+Bedrooms: ${selections.bedrooms}
+
+REGULAR CLEANING:
+Window cleaning: Yes
+Conservatory: ${selections.conservatory}
+Frequency: Every ${selections.frequency} weeks
+Regular cleaning price: £${result.windowPrice.toFixed(2)} per visit
+
+ONE-OFF SERVICES:
+${serviceList || 'None selected'}
+One-off services total: £${result.oneOffTotal.toFixed(2)}
+
+TOTAL TODAY: £${result.total.toFixed(2)}
+
+Additional information:
+${document.getElementById('extra').value}`;
+}
+
+function validateDetails(){
+
+let name=document.getElementById('customerName').value.trim();
+let email=document.getElementById('email').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let address=document.getElementById('address').value.trim();
+
+if(!name||!email||!phone||!address){
+alert('Please complete your name, email, telephone and address.');
+return false;
+}
+
+if(!document.getElementById('email').checkValidity()){
+alert('Please enter a valid email address.');
+return false;
+}
+
+return true;
+}
+
+function showConfirmation(){
+
+let result=calculate();
+
+document.getElementById('confirmName').textContent=
+document.getElementById('customerName').value;
+
+document.getElementById('confirmPhone').textContent=
+document.getElementById('phone').value;
+
+document.getElementById('confirmProperty').textContent=
+selections.property+' ('+selections.bedrooms+' bedrooms)';
+
+document.getElementById('confirmPostcode').textContent=
+document.getElementById('postcode').value.toUpperCase();
+
+let services=['Window cleaning'];
+
+if(selections.conservatory==='Yes'){
+services.push('Conservatory cleaning');
+}
+if(selections.fascia){
+services.push('Fascia & soffit cleaning');
+}
+if(selections.gutters){
+services.push('Gutter cleaning');
+}
+
+document.getElementById('confirmServices').textContent=
+services.join(', ');
+
+document.getElementById('confirmFrequency').textContent=
+'Every '+selections.frequency+' weeks';
+
+document.getElementById('confirmTotal').textContent=
+'Estimated total today: £'+result.total.toFixed(2);
+
+document.querySelectorAll('.step').forEach(s=>{
+s.classList.remove('active');
+});
+
+document.getElementById('progressContainer').style.display='none';
+document.getElementById('confirmation').style.display='block';
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sendText(){
+
+if(!validateDetails())return;
+
+let message=getEnquiry();
+
+let smsURL='sms:'+BUSINESS_NUMBER+
+'?&body='+encodeURIComponent(message);
+
+// Open the customer's messaging app.
+// Confirmation is shown after the hand-off to the messaging app.
+window.location.href=smsURL;
+
+showConfirmation();
+}
+
+async function copyEnquiry(){
+
+if(!validateDetails())return;
+
+let message=getEnquiry();
+
+try{
+await navigator.clipboard.writeText(message);
+document.getElementById('success').style.display='block';
+}catch(error){
+let area=document.createElement('textarea');
+area.value=message;
+document.body.appendChild(area);
+area.select();
+document.execCommand('copy');
+area.remove();
+document.getElementById('success').style.display='block';
+}
+
+}
+
+</script>
+
+</body>
+</html>
