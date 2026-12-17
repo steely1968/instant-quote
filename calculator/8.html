@@ -13,8 +13,7 @@ header{background:#111;color:white;text-align:center;padding:28px 15px}
 header h1{font-size:29px;letter-spacing:1px}
 header p{margin-top:8px;color:#ccc}
 .container{max-width:750px;margin:25px auto;padding:15px}
-.card{background:white;padding:25px;border-radius:12px;
-box-shadow:0 3px 15px #00000012;margin-bottom:18px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #00000012;margin-bottom:18px}
 h2{font-size:23px;margin-bottom:12px}
 .intro{color:#666;margin-bottom:22px;line-height:1.5}
 .progress{height:7px;background:#ddd;border-radius:10px;margin-bottom:22px}
@@ -22,39 +21,35 @@ h2{font-size:23px;margin-bottom:12px}
 .step{display:none}
 .step.active{display:block}
 label{display:block;font-weight:bold;margin:17px 0 7px}
-input{width:100%;padding:14px;border:1px solid #ccc;
-border-radius:7px;font-size:16px;background:white}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:7px;font-size:16px;background:white}
 .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bedroom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.choice{border:2px solid #ddd;padding:15px;border-radius:8px;
-cursor:pointer;text-align:center;font-weight:bold;background:white}
+.choice{border:2px solid #ddd;padding:15px;border-radius:8px;cursor:pointer;text-align:center;font-weight:bold;background:white;user-select:none}
 .choice.selected{border-color:#159b72;background:#eaf8f2;color:#08744e}
 .choice small{display:block;font-weight:normal;margin-top:5px;color:#666}
 .bedroom-grid .choice{font-size:22px;padding:18px}
-.check{display:flex;align-items:center;gap:10px;margin:17px 0}
-.check input{width:20px;height:20px}
-.check label{margin:0;font-weight:normal}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{border:2px solid #ddd;padding:18px 10px;border-radius:9px;cursor:pointer;text-align:center;background:white;font-weight:bold}
+.service.selected{border-color:#159b72;background:#eaf8f2;color:#08744e}
+.service small{display:block;font-weight:normal;margin-top:6px;color:#666}
 .buttons{display:flex;gap:10px;margin-top:25px}
-button{border:0;padding:15px;border-radius:7px;font-size:16px;
-font-weight:bold;cursor:pointer}
+button{border:0;padding:15px;border-radius:7px;font-size:16px;font-weight:bold;cursor:pointer}
 .next{background:#159b72;color:white;flex:1}
 .back{background:#ddd;color:#222;min-width:100px}
 .sms{background:#159b72;color:white;width:100%;margin-top:15px}
 .copy{background:#333;color:white;width:100%;margin-top:10px}
 button:hover{opacity:.9}
-.summary-row{display:flex;justify-content:space-between;
-padding:12px 0;border-bottom:1px solid #eee;gap:12px}
-.total{font-size:27px;color:#159b72;font-weight:bold;margin-top:18px}
+.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;gap:12px}
+.total{font-size:25px;color:#159b72;font-weight:bold;margin-top:18px}
+.section-heading{font-weight:bold;font-size:17px;margin-top:22px;padding-bottom:8px;border-bottom:2px solid #eee}
 .note{font-size:13px;color:#777;margin-top:12px;line-height:1.5}
-footer{background:#111;color:#ccc;text-align:center;padding:25px;
-margin-top:35px;font-size:13px}
-.success{display:none;background:#eaf8f2;padding:15px;
-border-radius:8px;color:#08744e;margin-top:15px}
+footer{background:#111;color:#ccc;text-align:center;padding:25px;margin-top:35px;font-size:13px}
+.success{display:none;background:#eaf8f2;padding:15px;border-radius:8px;color:#08744e;margin-top:15px}
 @media(max-width:500px){
 .container{padding:10px;margin:12px auto}
 .card{padding:19px}
 header h1{font-size:25px}
-.choice-grid{grid-template-columns:1fr 1fr}
+.choice-grid,.service-grid{grid-template-columns:1fr 1fr}
 .bedroom-grid .choice{padding:16px 8px}
 .buttons button{padding:14px 9px}
 }
@@ -77,10 +72,8 @@ header h1{font-size:25px}
 <div class="step active" id="step1">
 <h2>Where is your property?</h2>
 <p class="intro">Enter your postcode to start your instant quote.</p>
-
 <label>Property postcode</label>
 <input id="postcode" placeholder="e.g. DN6 0AA" maxlength="10">
-
 <div class="buttons">
 <button class="next" onclick="nextStep(1)">Get Started →</button>
 </div>
@@ -101,7 +94,6 @@ header h1{font-size:25px}
 </div>
 
 <label>How many bedrooms?</label>
-
 <div class="bedroom-grid">
 <div class="choice" onclick="choose(this,'bedrooms','1')">1</div>
 <div class="choice" onclick="choose(this,'bedrooms','2')">2</div>
@@ -119,32 +111,15 @@ header h1{font-size:25px}
 
 <!-- STEP 3 -->
 <div class="step" id="step3">
-<h2>Choose your cleaning service</h2>
-<p class="intro">What would you like us to clean?</p>
+<h2>Window cleaning</h2>
+<p class="intro">Does your property have a conservatory?</p>
 
 <div class="choice-grid">
-<div class="choice selected" onclick="choose(this,'windows','Yes')">
-Window cleaning<small>Glass, frames and sills</small>
-</div>
-<div class="choice" onclick="choose(this,'windows','No')">
-No window cleaning
-</div>
+<div class="choice selected" onclick="choose(this,'conservatory','No')">NO</div>
+<div class="choice" onclick="choose(this,'conservatory','Yes')">YES</div>
 </div>
 
-<div class="check">
-<input type="checkbox" id="conservatory" onchange="updateQuote()">
-<label for="conservatory">I have a conservatory</label>
-</div>
-
-<div class="check">
-<input type="checkbox" id="fascia" onchange="updateQuote()">
-<label for="fascia">Fascia and soffit cleaning</label>
-</div>
-
-<div class="check">
-<input type="checkbox" id="gutters" onchange="updateQuote()">
-<label for="gutters">Gutter cleaning</label>
-</div>
+<p class="note">If you select YES, your conservatory will be included with your regular window cleaning service.</p>
 
 <div class="buttons">
 <button class="back" onclick="nextStep(3,-1)">Back</button>
@@ -154,46 +129,74 @@ No window cleaning
 
 <!-- STEP 4 -->
 <div class="step" id="step4">
-<h2>How often would you like us to clean?</h2>
-<p class="intro">Choose your preferred cleaning schedule.</p>
+<h2>Additional cleaning services</h2>
+<p class="intro">Would you like any of these additional one-off services?</p>
 
-<div class="choice-grid">
-<div class="choice selected" onclick="choose(this,'frequency','4')">
-Every 4 weeks<small>Regular cleaning</small>
+<div class="service-grid">
+
+<div class="service" onclick="toggleService(this,'fascia')">
+Fascia & Soffit Cleaning
+<small>One-off service</small>
 </div>
-<div class="choice" onclick="choose(this,'frequency','8')">
-Every 8 weeks<small>Less frequent visits</small>
+
+<div class="service" onclick="toggleService(this,'gutters')">
+Gutter Cleaning
+<small>One-off service</small>
 </div>
+
 </div>
 
 <div class="buttons">
 <button class="back" onclick="nextStep(4,-1)">Back</button>
-<button class="next" onclick="nextStep(4)">See My Quote →</button>
+<button class="next" onclick="nextStep(4)">Continue →</button>
 </div>
 </div>
 
 <!-- STEP 5 -->
 <div class="step" id="step5">
-<h2>Your estimated quote</h2>
-<p class="intro">Here's your estimated cleaning price.</p>
+<h2>Window cleaning frequency</h2>
+<p class="intro">Choose how often you would like your windows and conservatory cleaned.</p>
 
-<div id="quoteDetails"></div>
-<div class="total" id="total"></div>
+<div class="choice-grid">
+<div class="choice selected" onclick="choose(this,'frequency','4')">
+Every 4 weeks
+<small>Regular cleaning</small>
+</div>
 
-<p class="note">
-This is an estimated price. Final prices are subject to confirmation.
-</p>
+<div class="choice" onclick="choose(this,'frequency','8')">
+Every 8 weeks
+<small>Less frequent cleaning</small>
+</div>
+</div>
 
 <div class="buttons">
 <button class="back" onclick="nextStep(5,-1)">Back</button>
-<button class="next" onclick="nextStep(5)">Continue →</button>
+<button class="next" onclick="nextStep(5)">See My Quote →</button>
 </div>
 </div>
 
 <!-- STEP 6 -->
 <div class="step" id="step6">
+<h2>Your estimated quote</h2>
+<p class="intro">Here is your estimated cleaning price.</p>
+
+<div id="quoteDetails"></div>
+<div class="total" id="total"></div>
+
+<p class="note">
+Window and conservatory cleaning are regular services. Fascia and gutter cleaning are one-off services. Final prices are subject to confirmation.
+</p>
+
+<div class="buttons">
+<button class="back" onclick="nextStep(6,-1)">Back</button>
+<button class="next" onclick="nextStep(6)">Continue →</button>
+</div>
+</div>
+
+<!-- STEP 7 -->
+<div class="step" id="step7">
 <h2>Almost there!</h2>
-<p class="intro">Enter your details and send your quote enquiry by text.</p>
+<p class="intro">Enter your details to send your quote enquiry by text.</p>
 
 <label>Your name</label>
 <input id="customerName" placeholder="Full name">
@@ -210,26 +213,18 @@ This is an estimated price. Final prices are subject to confirmation.
 <label>Any additional information?</label>
 <input id="extra" placeholder="Optional information">
 
-<button class="sms" onclick="sendText()">
-Send Quote by Text
-</button>
-
-<button class="copy" onclick="copyEnquiry()">
-Copy Enquiry Details
-</button>
+<button class="sms" onclick="sendText()">Send Quote by Text</button>
+<button class="copy" onclick="copyEnquiry()">Copy Enquiry Details</button>
 
 <div class="success" id="success">
 Your enquiry details have been copied. You can now paste them into a message.
 </div>
 
 <div class="buttons">
-<button class="back" onclick="nextStep(6,-1)">Back</button>
+<button class="back" onclick="nextStep(7,-1)">Back</button>
 </div>
 
-<p class="note">
-Your messaging app will open with your enquiry ready to send.
-Please press Send to submit your enquiry.
-</p>
+<p class="note">Your messaging app will open with your enquiry ready to send. Please press Send to submit.</p>
 </div>
 
 </div>
@@ -256,7 +251,6 @@ gutters: 65,
 eightWeeklyMultiplier: 1.20
 };
 
-// YOUR MOBILE NUMBER
 const BUSINESS_NUMBER = "447735873694";
 
 // ========================================
@@ -266,16 +260,35 @@ let currentStep = 1;
 let selections = {
 property: "Detached",
 bedrooms: "3",
-windows: "Yes",
+conservatory: "No",
+fascia: false,
+gutters: false,
 frequency: "4"
 };
 
 function choose(element,key,value){
+
 let parent=element.parentElement;
-parent.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+
+parent.querySelectorAll('.choice').forEach(c=>{
+c.classList.remove('selected');
+});
+
 element.classList.add('selected');
 selections[key]=value;
+
 updateQuote();
+
+}
+
+function toggleService(element,key){
+
+selections[key]=!selections[key];
+
+element.classList.toggle('selected',selections[key]);
+
+updateQuote();
+
 }
 
 function nextStep(step,direction=1){
@@ -289,57 +302,70 @@ return;
 }
 }
 
-if(step===4) updateQuote();
+if(step===5){
+updateQuote();
+}
 
 }
 
 currentStep=step+direction;
 
-document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('.step').forEach(s=>{
+s.classList.remove('active');
+});
+
 document.getElementById('step'+currentStep).classList.add('active');
 
 document.getElementById('progress').style.width=
-(currentStep/6*100)+'%';
+(currentStep/7*100)+'%';
 
 window.scrollTo({top:0,behavior:'smooth'});
+
 }
 
 function calculate(){
 
 let bedrooms=Number(selections.bedrooms);
 
-let lines=[];
-let total=0;
-
-if(selections.windows==='Yes'){
-
 let windowPrice=PRICES.minimum+
 ((bedrooms-1)*PRICES.bedroom);
 
-if(document.getElementById('conservatory').checked){
+// Conservatory included in regular window cleaning
+if(selections.conservatory==='Yes'){
 windowPrice+=PRICES.conservatory;
 }
 
-lines.push(['Window cleaning',windowPrice]);
-total+=windowPrice;
-
-}
-
-if(document.getElementById('fascia').checked){
-lines.push(['Fascia and soffit cleaning',PRICES.fascia]);
-total+=PRICES.fascia;
-}
-
-if(document.getElementById('gutters').checked){
-lines.push(['Gutter cleaning',PRICES.gutters]);
-total+=PRICES.gutters;
-}
-
+// Frequency applies to window AND conservatory
 if(selections.frequency==='8'){
-total*=PRICES.eightWeeklyMultiplier;
+windowPrice*=PRICES.eightWeeklyMultiplier;
 }
 
-return {lines,total};
+let oneOffTotal=0;
+let lines=[];
+
+if(selections.fascia){
+lines.push({
+name:'Fascia & soffit cleaning',
+price:PRICES.fascia
+});
+oneOffTotal+=PRICES.fascia;
+}
+
+if(selections.gutters){
+lines.push({
+name:'Gutter cleaning',
+price:PRICES.gutters
+});
+oneOffTotal+=PRICES.gutters;
+}
+
+return {
+windowPrice,
+oneOffTotal,
+lines,
+total:windowPrice+oneOffTotal
+};
+
 }
 
 function updateQuote(){
@@ -347,44 +373,78 @@ function updateQuote(){
 let result=calculate();
 let details=document.getElementById('quoteDetails');
 
-details.innerHTML='';
+details.innerHTML=`
 
-result.lines.forEach(line=>{
-details.innerHTML+=`
 <div class="summary-row">
-<span>${line[0]}</span>
-<strong>£${line[1].toFixed(2)}</strong>
-</div>`;
-});
-
-if(selections.frequency==='8'){
-details.innerHTML+=`
-<div class="summary-row">
-<span>8 weekly service adjustment</span>
-<strong>+20%</strong>
-</div>`;
-}
-
-details.innerHTML+=`
-<div class="summary-row">
-<span>Property</span>
+<span>Property type</span>
 <strong>${selections.property}</strong>
 </div>
+
 <div class="summary-row">
 <span>Bedrooms</span>
 <strong>${selections.bedrooms}</strong>
 </div>
+
 <div class="summary-row">
 <span>Postcode</span>
 <strong>${document.getElementById('postcode').value.toUpperCase()}</strong>
 </div>
+
+<div class="section-heading">Regular cleaning</div>
+
 <div class="summary-row">
-<span>Cleaning frequency</span>
+<span>Window cleaning</span>
+<strong>Included</strong>
+</div>
+
+<div class="summary-row">
+<span>Conservatory</span>
+<strong>${selections.conservatory}</strong>
+</div>
+
+<div class="summary-row">
+<span>Frequency</span>
 <strong>Every ${selections.frequency} weeks</strong>
-</div>`;
+</div>
+
+<div class="summary-row">
+<span>Regular cleaning price</span>
+<strong>£${result.windowPrice.toFixed(2)}</strong>
+</div>
+`;
+
+if(result.oneOffTotal>0){
+
+details.innerHTML+=`
+<div class="section-heading">One-off services</div>
+`;
+
+result.lines.forEach(line=>{
+
+details.innerHTML+=`
+<div class="summary-row">
+<span>${line.name}</span>
+<strong>£${line.price.toFixed(2)}</strong>
+</div>
+`;
+
+});
+
+details.innerHTML+=`
+<div class="summary-row">
+<strong>One-off services total</strong>
+<strong>£${result.oneOffTotal.toFixed(2)}</strong>
+</div>
+`;
+
+}
 
 document.getElementById('total').innerHTML=
-'Estimated price: £'+result.total.toFixed(2)+' per visit';
+'Total today: £'+result.total.toFixed(2)+
+`<div style="font-size:14px;color:#666;font-weight:normal;margin-top:8px">
+£${result.windowPrice.toFixed(2)} regular cleaning per visit
+${result.oneOffTotal>0?' + £'+result.oneOffTotal.toFixed(2)+' one-off services':''}
+</div>`;
 
 }
 
@@ -392,28 +452,37 @@ function getEnquiry(){
 
 let result=calculate();
 
+let serviceList=result.lines.map(line=>
+`${line.name}: £${line.price.toFixed(2)} (One-off)`
+).join('\n');
+
 return `NEW WINDOW CLEANING QUOTE ENQUIRY
 
 Name: ${document.getElementById('customerName').value}
 Email: ${document.getElementById('email').value}
 Telephone: ${document.getElementById('phone').value}
-Address: ${document.getElementById('address').value}
+
+Property address: ${document.getElementById('address').value}
 Postcode: ${document.getElementById('postcode').value}
 
-Property: ${selections.property}
+Property type: ${selections.property}
 Bedrooms: ${selections.bedrooms}
 
-Window cleaning: ${selections.windows}
-Conservatory: ${document.getElementById('conservatory').checked?'Yes':'No'}
-Fascia and soffit: ${document.getElementById('fascia').checked?'Yes':'No'}
-Gutter cleaning: ${document.getElementById('gutters').checked?'Yes':'No'}
-
+REGULAR CLEANING:
+Window cleaning: Yes
+Conservatory: ${selections.conservatory}
 Frequency: Every ${selections.frequency} weeks
+Regular cleaning price: £${result.windowPrice.toFixed(2)} per visit
 
-Estimated price: £${result.total.toFixed(2)} per visit
+ONE-OFF SERVICES:
+${serviceList || 'None selected'}
+One-off services total: £${result.oneOffTotal.toFixed(2)}
+
+TOTAL TODAY: £${result.total.toFixed(2)}
 
 Additional information:
 ${document.getElementById('extra').value}`;
+
 }
 
 function validateDetails(){
@@ -434,6 +503,7 @@ return false;
 }
 
 return true;
+
 }
 
 function sendText(){
@@ -442,8 +512,8 @@ if(!validateDetails())return;
 
 let message=getEnquiry();
 
-// iPhone and Android SMS link
-let smsURL='sms:'+BUSINESS_NUMBER+'?&body='+encodeURIComponent(message);
+let smsURL='sms:'+BUSINESS_NUMBER+
+'?&body='+encodeURIComponent(message);
 
 window.location.href=smsURL;
 
