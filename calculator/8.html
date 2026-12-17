@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f3f3;color:#222}
 header{background:#111;color:white;text-align:center;padding:28px 15px}
-header h1{font-size:30px;letter-spacing:1px}
+header h1{font-size:29px;letter-spacing:1px}
 header p{margin-top:8px;color:#ccc}
 .container{max-width:750px;margin:25px auto;padding:15px}
 .card{background:white;padding:25px;border-radius:12px;
@@ -18,7 +18,7 @@ box-shadow:0 3px 15px #00000012;margin-bottom:18px}
 h2{font-size:23px;margin-bottom:12px}
 .intro{color:#666;margin-bottom:22px;line-height:1.5}
 .progress{height:7px;background:#ddd;border-radius:10px;margin-bottom:22px}
-.progress div{height:7px;background:#159b72;border-radius:10px;width:20%;transition:.3s}
+.progress div{height:7px;background:#159b72;border-radius:10px;width:16.6%;transition:.3s}
 .step{display:none}
 .step.active{display:block}
 label{display:block;font-weight:bold;margin:17px 0 7px}
@@ -37,6 +37,8 @@ button{border:0;padding:15px;border-radius:7px;font-size:16px;
 font-weight:bold;cursor:pointer}
 .next{background:#159b72;color:white;flex:1}
 .back{background:#ddd;color:#222;min-width:100px}
+.sms{background:#159b72;color:white;width:100%;margin-top:15px}
+.copy{background:#333;color:white;width:100%;margin-top:10px}
 button:hover{opacity:.9}
 .summary-row{display:flex;justify-content:space-between;
 padding:12px 0;border-bottom:1px solid #eee;gap:12px}
@@ -44,7 +46,8 @@ padding:12px 0;border-bottom:1px solid #eee;gap:12px}
 .note{font-size:13px;color:#777;margin-top:12px;line-height:1.5}
 footer{background:#111;color:#ccc;text-align:center;padding:25px;
 margin-top:35px;font-size:13px}
-.hidden{display:none!important}
+.success{display:none;background:#eaf8f2;padding:15px;
+border-radius:8px;color:#08744e;margin-top:15px}
 @media(max-width:500px){
 .container{padding:10px;margin:12px auto}
 .card{padding:19px}
@@ -63,8 +66,8 @@ header h1{font-size:25px}
 </header>
 
 <div class="container">
-
 <div class="card">
+
 <div class="progress"><div id="progress"></div></div>
 
 <!-- STEP 1 -->
@@ -83,9 +86,9 @@ header h1{font-size:25px}
 <!-- STEP 2 -->
 <div class="step" id="step2">
 <h2>Tell us about your property</h2>
-<p class="intro">Choose the type of property you have.</p>
+<p class="intro">Choose your property type.</p>
 
-<div class="choice-grid" id="propertyChoices">
+<div class="choice-grid">
 <div class="choice selected" onclick="choose(this,'property','Detached')">Detached</div>
 <div class="choice" onclick="choose(this,'property','Semi-detached')">Semi-detached</div>
 <div class="choice" onclick="choose(this,'property','Terraced')">Terraced</div>
@@ -155,7 +158,7 @@ No window cleaning
 <!-- STEP 4 -->
 <div class="step" id="step4">
 <h2>How often would you like us to clean?</h2>
-<p class="intro">Choose your preferred regular cleaning schedule.</p>
+<p class="intro">Choose your preferred cleaning schedule.</p>
 
 <div class="choice-grid">
 <div class="choice selected" onclick="choose(this,'frequency','4')">
@@ -179,7 +182,10 @@ Every 8 weeks<small>Less frequent visits</small>
 
 <div id="quoteDetails"></div>
 <div class="total" id="total"></div>
-<p class="note">This is an estimated price. Final prices are subject to confirmation following review of your property and access requirements.</p>
+
+<p class="note">
+This is an estimated price. Final prices are subject to confirmation.
+</p>
 
 <div class="buttons">
 <button class="back" onclick="nextStep(5,-1)">Back</button>
@@ -190,7 +196,7 @@ Every 8 weeks<small>Less frequent visits</small>
 <!-- STEP 6 -->
 <div class="step" id="step6">
 <h2>Almost there!</h2>
-<p class="intro">Enter your details and send your quote enquiry.</p>
+<p class="intro">Enter your details and send your quote enquiry by text.</p>
 
 <label>Your name</label>
 <input id="customerName" placeholder="Full name">
@@ -207,11 +213,26 @@ Every 8 weeks<small>Less frequent visits</small>
 <label>Any additional information?</label>
 <input id="extra" placeholder="Optional information">
 
+<button class="sms" onclick="sendText()">
+Send Quote by Text
+</button>
+
+<button class="copy" onclick="copyEnquiry()">
+Copy Enquiry Details
+</button>
+
+<div class="success" id="success">
+Your enquiry details have been copied. You can now paste them into a message.
+</div>
+
 <div class="buttons">
 <button class="back" onclick="nextStep(6,-1)">Back</button>
-<button class="next" onclick="sendQuote()">Send Enquiry →</button>
 </div>
-<p class="note">Sending opens your email application with your quote details ready to send.</p>
+
+<p class="note">
+Your messaging app will open with your enquiry ready to send.
+Please press Send to submit your enquiry.
+</p>
 </div>
 
 </div>
@@ -220,12 +241,13 @@ Every 8 weeks<small>Less frequent visits</small>
 <footer>
 <p>Professional Window Cleaning</p>
 <p style="margin-top:8px">Reliable • Affordable • Professional</p>
+<p style="margin-top:8px">Enquiries: 07735 873694</p>
 </footer>
 
 <script>
 
 // ========================================
-// YOUR PRICES - CHANGE THESE TO SUIT YOU
+// EDIT YOUR PRICES HERE
 // ========================================
 
 const PRICES = {
@@ -237,6 +259,9 @@ fascia: 65,
 gutters: 65,
 eightWeeklyMultiplier: 1.20
 };
+
+// YOUR MOBILE NUMBER
+const BUSINESS_NUMBER = "447735873694";
 
 // ========================================
 
@@ -267,7 +292,7 @@ return;
 }
 }
 
-if(step===5) updateQuote();
+if(step===4) updateQuote();
 
 }
 
@@ -360,12 +385,40 @@ details.innerHTML+=`
 </div>`;
 
 document.getElementById('total').innerHTML=
-'Estimated price: £'+result.total.toFixed(2)+
-(selections.frequency==='8'?' per visit':' per visit');
+'Estimated price: £'+result.total.toFixed(2)+' per visit';
 
 }
 
-function sendQuote(){
+function getEnquiry(){
+
+let result=calculate();
+
+return `NEW WINDOW CLEANING QUOTE ENQUIRY
+
+Name: ${document.getElementById('customerName').value}
+Email: ${document.getElementById('email').value}
+Telephone: ${document.getElementById('phone').value}
+Address: ${document.getElementById('address').value}
+Postcode: ${document.getElementById('postcode').value}
+
+Property: ${selections.property}
+Bedrooms: ${document.getElementById('bedrooms').value}
+Floors: ${document.getElementById('floors').value}
+
+Window cleaning: ${selections.windows}
+Conservatory: ${document.getElementById('conservatory').checked?'Yes':'No'}
+Fascia and soffit: ${document.getElementById('fascia').checked?'Yes':'No'}
+Gutter cleaning: ${document.getElementById('gutters').checked?'Yes':'No'}
+
+Frequency: Every ${selections.frequency} weeks
+
+Estimated price: £${result.total.toFixed(2)} per visit
+
+Additional information:
+${document.getElementById('extra').value}`;
+}
+
+function validateDetails(){
 
 let name=document.getElementById('customerName').value.trim();
 let email=document.getElementById('email').value.trim();
@@ -374,43 +427,53 @@ let address=document.getElementById('address').value.trim();
 
 if(!name||!email||!phone||!address){
 alert('Please complete your name, email, telephone and address.');
-return;
+return false;
 }
 
 if(!document.getElementById('email').checkValidity()){
 alert('Please enter a valid email address.');
-return;
+return false;
 }
 
-let result=calculate();
+return true;
+}
 
-let message=
-'NEW WINDOW CLEANING QUOTE ENQUIRY\n\n'+
-'Name: '+name+'\n'+
-'Email: '+email+'\n'+
-'Telephone: '+phone+'\n'+
-'Address: '+address+'\n'+
-'Postcode: '+document.getElementById('postcode').value+'\n\n'+
-'Property: '+selections.property+'\n'+
-'Bedrooms: '+document.getElementById('bedrooms').value+'\n'+
-'Floors: '+document.getElementById('floors').value+'\n'+
-'Windows: '+selections.windows+'\n'+
-'Conservatory: '+(document.getElementById('conservatory').checked?'Yes':'No')+'\n'+
-'Fascia: '+(document.getElementById('fascia').checked?'Yes':'No')+'\n'+
-'Gutters: '+(document.getElementById('gutters').checked?'Yes':'No')+'\n'+
-'Frequency: Every '+selections.frequency+' weeks\n\n'+
-'Estimated price: £'+result.total.toFixed(2)+' per visit\n\n'+
-'Additional information: '+document.getElementById('extra').value;
+function sendText(){
 
-let recipient='martinsteel940@gmail.com';
+if(!validateDetails())return;
 
-window.location.href='mailto:'+recipient+
-'?subject='+encodeURIComponent('New Cleaning Quote Enquiry')+
-'&body='+encodeURIComponent(message);
+let message=getEnquiry();
+
+let smsURL='sms:'+BUSINESS_NUMBER+'?body='+encodeURIComponent(message);
+
+// iOS uses &body, Android generally uses ?body.
+// The standard sms: link is used for broad mobile compatibility.
+window.location.href=smsURL;
+
+}
+
+async function copyEnquiry(){
+
+if(!validateDetails())return;
+
+let message=getEnquiry();
+
+try{
+await navigator.clipboard.writeText(message);
+document.getElementById('success').style.display='block';
+}catch(error){
+let area=document.createElement('textarea');
+area.value=message;
+document.body.appendChild(area);
+area.select();
+document.execCommand('copy');
+area.remove();
+document.getElementById('success').style.display='block';
+}
 
 }
 
 </script>
+
 </body>
 </html>
-
