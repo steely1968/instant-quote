@@ -38,6 +38,7 @@ button{border:0;padding:15px;border-radius:7px;font-size:16px;font-weight:bold;c
 .back{background:#ddd;color:#222;min-width:100px}
 .sms{background:#159b72;color:white;width:100%;margin-top:15px}
 .copy{background:#333;color:white;width:100%;margin-top:10px}
+.confirm-button{background:#159b72;color:white;width:100%;margin-top:15px}
 button:hover{opacity:.9}
 .summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;gap:12px}
 .total{font-size:25px;color:#159b72;font-weight:bold;margin-top:18px}
@@ -53,6 +54,11 @@ footer{background:#111;color:#ccc;text-align:center;padding:25px;margin-top:35px
 .confirmation-box h3{margin-bottom:12px}
 .confirmation-box p{padding:7px 0;border-bottom:1px solid #e5e5e5;line-height:1.5}
 .confirmation-total{font-size:22px;font-weight:bold;color:#159b72;margin-top:15px}
+.return-instructions{background:#eaf8f2;border:2px solid #159b72;border-radius:9px;padding:18px;margin-top:20px;line-height:1.6}
+.return-instructions h3{color:#08744e;margin-bottom:10px}
+.return-instructions ol{padding-left:22px;text-align:left}
+.return-instructions li{margin:8px 0}
+.pending-message{background:#fff7e6;color:#805500;border-radius:8px;padding:13px;margin-top:15px;line-height:1.5}
 @media(max-width:500px){
 .container{padding:10px;margin:12px auto}
 .card{padding:19px}
@@ -226,11 +232,26 @@ Window and conservatory cleaning are regular services. Fascia and gutter cleanin
 Your enquiry details have been copied. You can now paste them into a message.
 </div>
 
+<div class="return-instructions">
+<h3>What happens next?</h3>
+<ol>
+<li>Press the green <strong>Send Quote by Text</strong> button.</li>
+<li>Your messaging app will open with your quote.</li>
+<li>Press <strong>Send</strong> to send your enquiry to us.</li>
+<li>Return to this browser page after sending.</li>
+<li>Press the button below to see your confirmation.</li>
+</ol>
+
+<button class="confirm-button" onclick="showConfirmation()">
+I've sent my text – Show Confirmation
+</button>
+</div>
+
 <div class="buttons">
 <button class="back" onclick="nextStep(7,-1)">Back</button>
 </div>
 
-<p class="note">Your messaging app will open with your enquiry ready to send. Please press Send to submit.</p>
+<p class="note">Please remember to press Send in your messaging app. Your enquiry is not sent until you do.</p>
 </div>
 
 <!-- CONFIRMATION SCREEN -->
@@ -238,8 +259,8 @@ Your enquiry details have been copied. You can now paste them into a message.
 <div class="confirmation-icon">✓</div>
 <h2>Thank you!</h2>
 <p class="confirmation-message">
-Your quote enquiry has been prepared successfully.<br>
-Please make sure you have pressed SEND in your messaging app to submit it to us.
+Your quote enquiry confirmation is ready.<br>
+Thank you for choosing our window cleaning service.
 </p>
 
 <div class="confirmation-box">
@@ -256,6 +277,7 @@ Please make sure you have pressed SEND in your messaging app to submit it to us.
 <p class="confirmation-message">
 We appreciate your enquiry and will be in touch shortly to confirm your quote.
 </p>
+<p class="note">If you have not already done so, please make sure your text message has been sent to us.</p>
 </div>
 
 </div>
@@ -280,7 +302,7 @@ gutters: 65,
 eightWeeklyMultiplier: 1.20
 };
 
-const BUSINESS_NUMBER = "44773587369";
+const BUSINESS_NUMBER = "447735873694";
 
 let currentStep = 1;
 
@@ -460,7 +482,22 @@ return false;
 return true;
 }
 
+function sendText(){
+
+if(!validateDetails())return;
+
+let message=getEnquiry();
+
+let smsURL='sms:'+BUSINESS_NUMBER+
+'?&body='+encodeURIComponent(message);
+
+window.location.href=smsURL;
+
+}
+
 function showConfirmation(){
+
+if(!validateDetails())return;
 
 let result=calculate();
 
@@ -505,22 +542,6 @@ document.getElementById('progressContainer').style.display='none';
 document.getElementById('confirmation').style.display='block';
 
 window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function sendText(){
-
-if(!validateDetails())return;
-
-let message=getEnquiry();
-
-let smsURL='sms:'+BUSINESS_NUMBER+
-'?&body='+encodeURIComponent(message);
-
-// Open the customer's messaging app.
-// Confirmation is shown after the hand-off to the messaging app.
-window.location.href=smsURL;
-
-showConfirmation();
 }
 
 async function copyEnquiry(){
