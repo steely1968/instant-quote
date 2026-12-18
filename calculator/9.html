@@ -73,7 +73,7 @@ header h1{font-size:25px}
 <body>
 
 <header>
-<h1>YOUR WINDOW CLEANING</h1>
+<h1>YOUR COMPANY NAME</h1>
 <p>Professional cleaning at a price you'll love</p>
 </header>
 
@@ -168,7 +168,7 @@ Gutter Cleaning
 <!-- STEP 5 -->
 <div class="step" id="step5">
 <h2>Window cleaning frequency</h2>
-<p class="intro">Choose how often you would like your windows and conservatory cleaned.</p>
+<p class="intro">Choose how often you would like your windows and cleaned.</p>
 
 <div class="choice-grid">
 <div class="choice selected" onclick="choose(this,'frequency','4')">
@@ -189,14 +189,14 @@ Every 8 weeks
 
 <!-- STEP 6 -->
 <div class="step" id="step6">
-<h2>Your estimated quote</h2>
-<p class="intro">Here is your estimated cleaning price.</p>
+<h2>Your quote</h2>
+<p class="intro">Here is your cleaning price.</p>
 
 <div id="quoteDetails"></div>
 <div class="total" id="total"></div>
 
 <p class="note">
-Window and conservatory cleaning are regular services. Fascia and gutter cleaning are one-off services. Final prices are subject to confirmation.
+Window and conservatory cleaning are regular services. Fascia and gutter cleaning are one-off services.
 </p>
 
 <div class="buttons">
@@ -208,7 +208,7 @@ Window and conservatory cleaning are regular services. Fascia and gutter cleanin
 <!-- STEP 7 -->
 <div class="step" id="step7">
 <h2>Almost there!</h2>
-<p class="intro">Enter your details to send your quote enquiry by text.</p>
+<p class="intro">Happy enter your details to send your booking enquiry by text mobile users.</p>
 
 <label>Your name</label>
 <input id="customerName" placeholder="Full name">
@@ -225,7 +225,7 @@ Window and conservatory cleaning are regular services. Fascia and gutter cleanin
 <label>Any additional information?</label>
 <input id="extra" placeholder="Optional information">
 
-<button class="sms" onclick="sendText()">Send Quote by Text</button>
+<button class="sms" onclick="sendText()">Send Instant Booking by Text</button>
 <button class="copy" onclick="copyEnquiry()">Copy Enquiry Details</button>
 
 <div class="success" id="success">
@@ -235,8 +235,8 @@ Your enquiry details have been copied. You can now paste them into a message.
 <div class="return-instructions">
 <h3>What happens next?</h3>
 <ol>
-<li>Press the green <strong>Send Quote by Text</strong> button.</li>
-<li>Your messaging app will open with your quote.</li>
+<li>Press the green <strong>Send Booking by Text</strong> button.</li>
+<li>Your messaging app will open with your booking.</li>
 <li>Press <strong>Send</strong> to send your enquiry to us.</li>
 <li>Return to this browser page after sending.</li>
 <li>Press the button below to see your confirmation.</li>
@@ -251,7 +251,7 @@ I've sent my text – Show Confirmation
 <button class="back" onclick="nextStep(7,-1)">Back</button>
 </div>
 
-<p class="note">Please remember to press Send in your messaging app. Your enquiry is not sent until you do.</p>
+<p class="note">Please remember to press Send in your messaging app. Your booking is not sent until you do.</p>
 </div>
 
 <!-- CONFIRMATION SCREEN -->
@@ -259,12 +259,12 @@ I've sent my text – Show Confirmation
 <div class="confirmation-icon">✓</div>
 <h2>Thank you!</h2>
 <p class="confirmation-message">
-Your quote enquiry confirmation is ready.<br>
-Thank you for choosing our window cleaning service.
+Your booking confirmation is ready.<br>
+Thank you for choosing (Your Company) window cleaning service, We will drop you a text the day before your 1st clean is scheduled.
 </p>
 
 <div class="confirmation-box">
-<h3>Your enquiry summary</h3>
+<h3>Your booking summary</h3>
 <p><strong>Name:</strong> <span id="confirmName"></span></p>
 <p><strong>Mobile:</strong> <span id="confirmPhone"></span></p>
 <p><strong>Property:</strong> <span id="confirmProperty"></span></p>
@@ -275,7 +275,7 @@ Thank you for choosing our window cleaning service.
 </div>
 
 <p class="confirmation-message">
-We appreciate your enquiry and will be in touch shortly to confirm your quote.
+We have recieved your booking and will be in touch shortly to confirm your service date.
 </p>
 <p class="note">If you have not already done so, please make sure your text message has been sent to us.</p>
 </div>
@@ -434,7 +434,7 @@ let serviceList=result.lines.map(line=>
 `${line.name}: £${line.price.toFixed(2)} (One-off)`
 ).join('\n');
 
-return `NEW WINDOW CLEANING QUOTE ENQUIRY
+return `NEW WINDOW CLEANING BOOKING
 
 Name: ${document.getElementById('customerName').value}
 Email: ${document.getElementById('email').value}
@@ -456,7 +456,7 @@ ONE-OFF SERVICES:
 ${serviceList || 'None selected'}
 One-off services total: £${result.oneOffTotal.toFixed(2)}
 
-TOTAL TODAY: £${result.total.toFixed(2)}
+TOTAL COST UPON SERVICE CPMPLETION: £${result.total.toFixed(2)}
 
 Additional information:
 ${document.getElementById('extra').value}`;
