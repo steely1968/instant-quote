@@ -89,7 +89,7 @@ header h1{font-size:25px}
 <h2>Where is your property?</h2>
 <p class="intro">Enter your postcode to start your instant quote.</p>
 <label>Property postcode</label>
-<input id="postcode" placeholder="e.g. DN6 0AA" maxlength="10">
+<input id="postcode" placeholder="e.g. DN6 0AA" maxlength="10" autocomplete="postal-code">
 <div class="buttons">
 <button class="next" onclick="nextStep(1)">Get Started →</button>
 </div>
@@ -168,7 +168,7 @@ Gutter Cleaning
 <!-- STEP 5 -->
 <div class="step" id="step5">
 <h2>Window cleaning frequency</h2>
-<p class="intro">Choose how often you would like your windows and cleaned.</p>
+<p class="intro">Choose how often you would like your windows cleaned.</p>
 
 <div class="choice-grid">
 <div class="choice selected" onclick="choose(this,'frequency','4')">
@@ -208,19 +208,31 @@ Window and conservatory cleaning are regular services. Fascia and gutter cleanin
 <!-- STEP 7 -->
 <div class="step" id="step7">
 <h2>Almost there!</h2>
-<p class="intro">Happy enter your details to send your booking enquiry by text mobile users.</p>
+<p class="intro">Enter your details to send your booking enquiry by text.</p>
 
-<label>Your name</label>
-<input id="customerName" placeholder="Full name">
+<label>First name</label>
+<input id="firstName" placeholder="First name" autocomplete="given-name">
+
+<label>Surname</label>
+<input id="surname" placeholder="Surname" autocomplete="family-name">
 
 <label>Email address</label>
-<input id="email" type="email" placeholder="Email address">
+<input id="email" type="email" placeholder="Email address" autocomplete="email">
 
 <label>Contact telephone</label>
-<input id="phone" type="tel" placeholder="Telephone number">
+<input id="phone" type="tel" placeholder="Telephone number" autocomplete="tel">
 
-<label>Property address</label>
-<input id="address" placeholder="House number and street">
+<label>House number and street</label>
+<input id="address" placeholder="House number and street" autocomplete="address-line1">
+
+<label>Address line 2 (optional)</label>
+<input id="address2" placeholder="Optional" autocomplete="address-line2">
+
+<label>Town / City</label>
+<input id="town" placeholder="Town or city" autocomplete="address-level2">
+
+<label>Property postcode</label>
+<input id="customerPostcode" placeholder="Postcode" maxlength="10" autocomplete="postal-code">
 
 <label>Any additional information?</label>
 <input id="extra" placeholder="Optional information">
@@ -275,7 +287,7 @@ Thank you for choosing (Your Company) window cleaning service, We will drop you 
 </div>
 
 <p class="confirmation-message">
-We have recieved your booking and will be in touch shortly to confirm your service date.
+We have received your booking and will be in touch shortly to confirm your service date.
 </p>
 <p class="note">If you have not already done so, please make sure your text message has been sent to us.</p>
 </div>
@@ -314,6 +326,19 @@ fascia: false,
 gutters: false,
 frequency: "4"
 };
+
+// Copy postcode from first step into customer address field
+document.getElementById('postcode').addEventListener('input',function(){
+document.getElementById('customerPostcode').value=this.value;
+});
+
+// Combine first name and surname
+function getCustomerName(){
+return (
+document.getElementById('firstName').value.trim()+' '+
+document.getElementById('surname').value.trim()
+).trim();
+}
 
 function choose(element,key,value){
 let parent=element.parentElement;
@@ -436,12 +461,14 @@ let serviceList=result.lines.map(line=>
 
 return `NEW WINDOW CLEANING BOOKING
 
-Name: ${document.getElementById('customerName').value}
+Name: ${getCustomerName()}
 Email: ${document.getElementById('email').value}
 Telephone: ${document.getElementById('phone').value}
 
 Property address: ${document.getElementById('address').value}
-Postcode: ${document.getElementById('postcode').value}
+Address line 2: ${document.getElementById('address2').value}
+Town / City: ${document.getElementById('town').value}
+Postcode: ${document.getElementById('customerPostcode').value}
 
 Property type: ${selections.property}
 Bedrooms: ${selections.bedrooms}
@@ -456,7 +483,7 @@ ONE-OFF SERVICES:
 ${serviceList || 'None selected'}
 One-off services total: £${result.oneOffTotal.toFixed(2)}
 
-TOTAL COST UPON SERVICE CPMPLETION: £${result.total.toFixed(2)}
+TOTAL COST UPON SERVICE COMPLETION: £${result.total.toFixed(2)}
 
 Additional information:
 ${document.getElementById('extra').value}`;
@@ -464,13 +491,15 @@ ${document.getElementById('extra').value}`;
 
 function validateDetails(){
 
-let name=document.getElementById('customerName').value.trim();
+let name=getCustomerName();
 let email=document.getElementById('email').value.trim();
 let phone=document.getElementById('phone').value.trim();
 let address=document.getElementById('address').value.trim();
+let town=document.getElementById('town').value.trim();
+let postcode=document.getElementById('customerPostcode').value.trim();
 
-if(!name||!email||!phone||!address){
-alert('Please complete your name, email, telephone and address.');
+if(!name||!email||!phone||!address||!town||!postcode){
+alert('Please complete your name, email, telephone, full address and postcode.');
 return false;
 }
 
@@ -501,8 +530,7 @@ if(!validateDetails())return;
 
 let result=calculate();
 
-document.getElementById('confirmName').textContent=
-document.getElementById('customerName').value;
+document.getElementById('confirmName').textContent=getCustomerName();
 
 document.getElementById('confirmPhone').textContent=
 document.getElementById('phone').value;
@@ -511,7 +539,7 @@ document.getElementById('confirmProperty').textContent=
 selections.property+' ('+selections.bedrooms+' bedrooms)';
 
 document.getElementById('confirmPostcode').textContent=
-document.getElementById('postcode').value.toUpperCase();
+document.getElementById('customerPostcode').value.toUpperCase();
 
 let services=['Window cleaning'];
 
@@ -569,3 +597,4 @@ document.getElementById('success').style.display='block';
 
 </body>
 </html>
+
