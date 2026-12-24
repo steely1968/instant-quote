@@ -1,138 +1,165 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#111111">
-<title>Darts Accuracy Training</title>
+<meta name="theme-color" content="#111">
+<title>Darts Accuracy Trainer</title>
   <link rel="canonical" href="https://instant-quote.co.uk/focus.html">
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;min-height:100%;font-family:Arial,sans-serif;background:#111;color:white}
-body{padding-bottom:20px}
-header{background:#000;text-align:center;padding:15px 5px;font-size:21px;font-weight:bold}
-.subtitle{text-align:center;color:#bbb;font-size:13px;padding:10px}
-.panel{background:#222;margin:10px;padding:12px;border-radius:9px}
-h2{font-size:16px;margin-bottom:10px;text-align:center}
+body{background:#111;color:white;font-family:Arial,sans-serif}
+header{background:#000;text-align:center;padding:13px;font-size:20px;font-weight:bold}
+.panel{background:#222;margin:9px;padding:12px;border-radius:8px}
+h2{text-align:center;font-size:16px;margin-bottom:12px}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-button,select{font-weight:bold;border:0;border-radius:6px;padding:13px 5px;font-size:14px}
-button{background:#444;color:white}
-button.selected{background:#d49b25;color:#111}
+button{border:0;border-radius:6px;background:#444;color:white;font-weight:bold;padding:12px 5px;font-size:14px}
+button.selected{background:#e5ad32;color:#111}
 .numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.numbers button{padding:12px 2px;font-size:17px}
-#targetText{text-align:center;font-size:23px;font-weight:bold;color:#f4c542;margin:12px}
-#boardArea{width:100%;display:flex;justify-content:center}
-svg{display:block;width:100%;height:auto;touch-action:manipulation}
-#mainBoard{max-width:520px}
-#explodedBoard{max-width:650px;cursor:crosshair}
-.instruction{text-align:center;color:#ddd;font-size:14px;padding:12px}
-.result{text-align:center;padding:15px;background:#292929;border-radius:9px;margin:10px}
-.percent{font-size:54px;font-weight:bold;color:#f4c542}
-.distance{font-size:14px;color:#ccc;margin-top:5px}
-.history{display:flex;flex-direction:column;gap:6px}
-.historyItem{background:#333;padding:10px;border-radius:6px;display:flex;justify-content:space-between;font-size:14px}
-.small{font-size:12px;color:#bbb}
-.action{background:#147b42;width:100%;margin-top:10px}
+.numbers button{font-size:18px}
+#targetName{text-align:center;color:#f4c542;font-size:23px;font-weight:bold;padding:12px}
+.board{width:100%;display:block;height:auto}
+#fullBoard{max-width:560px;margin:auto}
+#zoomBoard{width:100%;display:block;height:auto;touch-action:pan-y}
 #training{display:none}
+.instructions{text-align:center;color:#ccc;font-size:13px;line-height:1.5;padding:9px}
+.result{text-align:center;background:#292929;border-radius:8px;margin:9px;padding:14px}
+.percent{font-size:54px;font-weight:bold;color:#f4c542}
+.history{font-size:14px}
+.history div{display:flex;justify-content:space-between;background:#333;padding:10px;margin-top:5px;border-radius:5px}
+.action{width:100%;background:#147b42;margin-top:9px}
+.secondary{width:100%;margin-top:7px}
 </style>
 </head>
-
 <body>
 
 <header>DARTS ACCURACY TRAINING</header>
-<div class="subtitle">Train your aim. Measure your accuracy. Improve your game.</div>
 
 <section id="setup" class="panel">
-<h2>1. SELECT YOUR TARGET TYPE</h2>
+<h2>CHOOSE YOUR TARGET</h2>
 <div class="modes">
 <button class="mode selected" data-mode="single">SINGLE</button>
 <button class="mode" data-mode="double">DOUBLE</button>
 <button class="mode" data-mode="treble">TREBLE</button>
 </div>
-
-<h2 style="margin-top:18px">2. SELECT YOUR NUMBER</h2>
+<h2 style="margin-top:17px">SELECT NUMBER</h2>
 <div class="numbers" id="numbers"></div>
-
-<div id="targetText">Select a target</div>
-<div id="boardArea">
-<svg id="mainBoard" viewBox="0 0 440 440"></svg>
-</div>
+<div id="targetName">SELECT A TARGET</div>
+<svg id="fullBoard" class="board" viewBox="0 0 600 600"></svg>
 <button class="action" onclick="startTraining()">START TRAINING</button>
 </section>
 
 <section id="training">
 <div class="panel">
-<div id="trainingTitle" style="text-align:center;font-size:23px;font-weight:bold;color:#f4c542"></div>
-<div class="instruction">
-Touch the enlarged board where you want your dart to land.
-Your accuracy is measured from the exact centre of the target.
+<div id="zoomTitle" style="text-align:center;color:#f4c542;font-size:23px;font-weight:bold;padding:8px"></div>
+<div class="instructions">
+The highlighted section is your target.<br>
+Touch the enlarged board where your dart would land.
 </div>
-<div id="boardArea">
-<svg id="explodedBoard" viewBox="0 0 600 410"></svg>
-</div>
+<svg id="zoomBoard" viewBox="0 0 320 360"></svg>
 </div>
 
 <div class="result">
-<div class="small">YOUR ACCURACY</div>
+<div style="font-size:12px;color:#bbb">DISTANCE ACCURACY</div>
 <div class="percent" id="percentage">--%</div>
-<div class="distance" id="distance">Touch the board to record your first throw.</div>
+<div id="distance" style="font-size:13px;color:#ccc">Waiting for your throw</div>
 </div>
 
 <div class="panel">
-<h2>TRAINING HISTORY</h2>
-<div class="history" id="history">
-<div class="small">Your throws will appear here.</div>
-</div>
-<button class="action" onclick="nextAttempt()">TRY AGAIN</button>
-<button style="width:100%;margin-top:7px" onclick="backToBoard()">CHANGE TARGET</button>
+<h2>THROW HISTORY</h2>
+<div id="history" class="history">No throws yet</div>
+<button class="action" onclick="tryAgain()">NEXT THROW</button>
+<button class="secondary" onclick="changeTarget()">CHANGE TARGET</button>
 </div>
 </section>
 
 <script>
-const order=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
-
-let mode="single";
-let number=null;
-let attempts=[];
-let lastAccuracy=null;
-
-const main=document.getElementById("mainBoard");
-const exploded=document.getElementById("explodedBoard");
-
 const NS="http://www.w3.org/2000/svg";
+const nums=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 
-function svgEl(parent,tag,attrs){
+let mode="single",number=null;
+let attempts=[],done=false;
+let geometry=null;
+
+const full=document.getElementById("fullBoard");
+const zoom=document.getElementById("zoomBoard");
+
+function make(parent,tag,attrs){
 const e=document.createElementNS(NS,tag);
-for(const k in attrs)e.setAttribute(k,attrs[k]);
+Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
 parent.appendChild(e);
 return e;
 }
-
 function polar(cx,cy,r,a){
-const rad=(a-90)*Math.PI/180;
-return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)];
+const t=(a-90)*Math.PI/180;
+return [cx+r*Math.cos(t),cy+r*Math.sin(t)];
 }
-
-function path(cx,cy,r1,r2,a1,a2){
+function sector(cx,cy,r1,r2,a1,a2){
 const p1=polar(cx,cy,r2,a1);
 const p2=polar(cx,cy,r2,a2);
 const p3=polar(cx,cy,r1,a2);
 const p4=polar(cx,cy,r1,a1);
-return `M${p1[0]},${p1[1]} A${r2},${r2} 0 0 1 ${p2[0]},${p2[1]} L${p3[0]},${p3[1]} A${r1},${r1} 0 0 0 ${p4[0]},${p4[1]} Z`;
+return `M${p1[0]} ${p1[1]} A${r2} ${r2} 0 0 1 ${p2[0]} ${p2[1]} L${p3[0]} ${p3[1]} A${r1} ${r1} 0 0 0 ${p4[0]} ${p4[1]} Z`;
 }
-
-function addText(parent,x,y,text,size,fill="white"){
-const t=svgEl(parent,"text",{
-x,y,fill,"font-size":size,
-"font-weight":"bold","text-anchor":"middle",
-"dominant-baseline":"middle"
-});
-t.textContent=text;
+function text(parent,x,y,value,size,fill="white"){
+let t=make(parent,"text",{x,y,fill,"font-size":size,"font-weight":"bold","text-anchor":"middle","dominant-baseline":"middle"});
+t.textContent=value;
 return t;
 }
 
-// Build number buttons
+const rings={
+double:[230,250],
+outer:[155,230],
+treble:[135,155],
+inner:[35,135]
+};
+
+function selectedRing(){
+if(mode==="double")return rings.double;
+if(mode==="treble")return rings.treble;
+return rings.outer;
+}
+
+function targetIndex(){return nums.indexOf(number)}
+
+function drawBoard(parent,cx,cy,scale,highlight){
+parent.innerHTML="";
+const outer=250*scale;
+make(parent,"circle",{cx,cy,r:outer+4,fill:"#101010",stroke:"#aaa","stroke-width":2});
+
+nums.forEach((n,i)=>{
+const a=i*18-9;
+const b=a+18;
+const red=i%2===0;
+const bands=[
+["double",230,250,red?"#c72b32":"#16834b"],
+["outer",155,230,red?"#171717":"#eee6d6"],
+["treble",135,155,red?"#c72b32":"#16834b"],
+["inner",35,135,red?"#171717":"#eee6d6"]
+];
+bands.forEach(([key,r1,r2,col])=>{
+const active=highlight&&n===number&&key===mode;
+make(parent,"path",{
+d:sector(cx,cy,r1*scale,r2*scale,a,b),
+fill:active?"#f4c542":col,
+stroke:active?"#fff":"#111",
+"stroke-width":active?3:1
+});
+});
+const p=polar(cx,cy,270*scale,i*18);
+text(parent,p[0],p[1],n,18*scale);
+});
+
+make(parent,"circle",{cx,cy,r:35*scale,fill:"#16834b",stroke:"#111","stroke-width":2});
+make(parent,"circle",{cx,cy,r:16*scale,fill:"#c72b32",stroke:"#111","stroke-width":2});
+}
+
+function drawFullBoard(){
+drawBoard(full,300,300,1,true);
+}
+drawFullBoard();
+
 const numberBox=document.getElementById("numbers");
 for(let n=1;n<=20;n++){
 const b=document.createElement("button");
@@ -142,207 +169,147 @@ number=n;
 document.querySelectorAll(".numbers button").forEach(x=>x.classList.remove("selected"));
 b.classList.add("selected");
 updateTarget();
-drawMainBoard();
+drawFullBoard();
 };
 numberBox.appendChild(b);
 }
-
-// Mode selection
 document.querySelectorAll(".mode").forEach(b=>{
 b.onclick=()=>{
 mode=b.dataset.mode;
 document.querySelectorAll(".mode").forEach(x=>x.classList.remove("selected"));
 b.classList.add("selected");
 updateTarget();
-drawMainBoard();
+drawFullBoard();
 };
 });
-
 function updateTarget(){
-document.getElementById("targetText").textContent=
-number ? mode.toUpperCase()+" "+number : "Select a target";
+document.getElementById("targetName").textContent=
+number?mode.toUpperCase()+" "+number:"SELECT A TARGET";
 }
 
-function ring(){
-if(mode==="double")return [174,204];
-if(mode==="treble")return [70,107];
-return [107,174];
-}
-
-// Proper full dartboard
-function drawMainBoard(){
-main.innerHTML="";
-const cx=220,cy=220;
-
-svgEl(main,"circle",{cx,cy,r:210,fill:"#111",stroke:"#777","stroke-width":3});
-
-order.forEach((n,i)=>{
-const a=i*18-9,b=a+18;
-const red=i%2===0;
-const target=n===number;
-const bands=[
-[174,204,red?"#c52b32":"#16844b"],
-[107,174,red?"#171717":"#eee5d4"],
-[70,107,red?"#c52b32":"#16844b"],
-[22,70,red?"#171717":"#eee5d4"]
-];
-bands.forEach(([r1,r2,col])=>{
-const colour=target&&mode==="double"&&r1===174||
-target&&mode==="treble"&&r1===70||
-target&&mode==="single"&&r1===107 ? "#f4c542":col;
-svgEl(main,"path",{d:path(cx,cy,r1,r2,a,b),fill:colour,stroke:"#111","stroke-width":1});
-});
-const p=polar(cx,cy,222,i*18);
-addText(main,p[0],p[1],n,17);
-});
-
-svgEl(main,"circle",{cx,cy,r:22,fill:"#c52b32",stroke:"#111","stroke-width":2});
-svgEl(main,"circle",{cx,cy,r:10,fill:"#16844b",stroke:"#111","stroke-width":2});
-
-if(number){
-const i=order.indexOf(number);
-const p=polar(cx,cy,140,i*18);
-svgEl(main,"circle",{cx:p[0],cy:p[1],r:8,fill:"#f4c542",stroke:"white","stroke-width":2});
-}
-}
-
-drawMainBoard();
-
-// Start training
 function startTraining(){
-if(!number){
-alert("Please select a number first.");
-return;
-}
+if(!number){alert("Select a number first.");return}
 document.getElementById("setup").style.display="none";
 document.getElementById("training").style.display="block";
-document.getElementById("trainingTitle").textContent=mode.toUpperCase()+" "+number;
-drawExploded();
+document.getElementById("zoomTitle").textContent=mode.toUpperCase()+" "+number;
+buildZoom();
 window.scrollTo(0,0);
 }
 
-function drawExploded(){
-exploded.innerHTML="";
+function buildZoom(){
+zoom.innerHTML="";
+done=false;
+document.getElementById("percentage").textContent="--%";
+document.getElementById("distance").textContent="Touch the target board to record a throw.";
 
-const index=order.indexOf(number);
-const previous=order[(index+19)%20];
-const next=order[(index+1)%20];
-const values=[previous,number,next];
+const idx=targetIndex();
+const previous=nums[(idx+19)%20];
+const next=nums[(idx+1)%20];
 
-const cx=300,cy=205;
-const [r1,r2]=ring();
-const gap=7;
-const width=16;
+// Rotate the actual board so the chosen wedge points to the right.
+// This exposes the target and both complete neighbouring wedges.
+const originalAngle=idx*18;
+const rotation=90-originalAngle;
 
-// Three enlarged, separated sectors
-values.forEach((n,i)=>{
-const centre=[-1,0,1][i]* (width+gap);
-const a=centre-width/2;
-const b=centre+width/2;
-const isTarget=i===1;
-
-// Dark outer background
-svgEl(exploded,"path",{
-d:path(cx,cy,r1,r2,a,b),
-fill:n%2===0?"#c52b32":"#16844b",
-stroke:isTarget?"#fff":"#111",
-"stroke-width":isTarget?4:2
+const cx=0,cy=0,scale=1;
+const g=make(zoom,"g",{
+transform:`translate(30 180) rotate(${rotation})`
 });
 
-// Inner/outer single or double visual boundary
-if(mode==="single"){
-svgEl(exploded,"path",{
-d:path(cx,cy,70,107,a,b),
-fill:n%2===0?"#c52b32":"#16844b",
-stroke:"#111","stroke-width":2
-});
-}
+// Board rings, with the actual three adjoining sectors retained.
+const outer=250;
+make(g,"circle",{cx:0,cy:0,r:outer,fill:"#111",stroke:"#888","stroke-width":2});
 
-// Target centre marker
-const p=polar(cx,cy,(r1+r2)/2,centre);
-if(isTarget){
-svgEl(exploded,"circle",{
-cx:p[0],cy:p[1],r:8,fill:"#fff",stroke:"#111","stroke-width":2
-});
-}
+nums.forEach((n,i)=>{
+const centre=i*18;
+const a=centre-9,b=centre+9;
+const red=i%2===0;
+const bands=[
+["double",230,250,red?"#c72b32":"#16834b"],
+["outer",155,230,red?"#171717":"#eee6d6"],
+["treble",135,155,red?"#c72b32":"#16834b"],
+["inner",35,135,red?"#171717":"#eee6d6"]
+];
 
-// Number label
-const label=polar(cx,cy,r2+22,centre);
-addText(exploded,label[0],label[1],n,25);
+bands.forEach(([key,r1,r2,col])=>{
+const active=n===number&&key===mode;
+make(g,"path",{
+d:sector(0,0,r1,r2,a,b),
+fill:active?"#f4c542":col,
+stroke:active?"white":"#111",
+"stroke-width":active?3:1
 });
-
-// Outer board reference
-svgEl(exploded,"circle",{
-cx,cy,r:r2+3,fill:"none",stroke:"#aaa","stroke-width":2
 });
 
-// Store target centre for measurement
-const angle=0;
-const midRadius=(r1+r2)/2;
-window.targetPoint={
-x:cx,
-y:cy-midRadius,
+const p=polar(0,0,269,centre);
+text(g,p[0],p[1],n,20);
+});
+
+make(g,"circle",{cx:0,cy:0,r:35,fill:"#16834b",stroke:"#111","stroke-width":2});
+make(g,"circle",{cx:0,cy:0,r:16,fill:"#c72b32",stroke:"#111","stroke-width":2});
+
+// The zoomed display shows the centre and full length of all three
+// sectors. The SVG viewport crops the rest of the board.
+zoom.setAttribute("viewBox","-5 -145 295 290");
+zoom.setAttribute("preserveAspectRatio","xMidYMid meet");
+
+// Exact scoring target centre in original board coordinates.
+const [r1,r2]=selectedRing();
+const targetRadius=(r1+r2)/2;
+const targetAngle=0;
+const tp=polar(0,0,targetRadius,targetAngle);
+const rotated=rotatePoint(tp[0],tp[1],rotation);
+geometry={
+x:rotated.x+30,
+y:rotated.y+180,
+rotation,
+r1,r2,
+targetRadius,
 maxDistance:Math.sqrt(
 Math.pow((r2-r1)/2,2)+
-Math.pow(midRadius*Math.sin(9*Math.PI/180),2)
+Math.pow(targetRadius*Math.sin(9*Math.PI/180),2)
 )
 };
 
-// Target marker
-svgEl(exploded,"circle",{
-cx:window.targetPoint.x,
-cy:window.targetPoint.y,
-r:5,fill:"#fff",stroke:"#111","stroke-width":2
-});
+// Centre marker on the actual target.
+const marker=rotatePoint(tp[0],tp[1],rotation);
+make(g,"circle",{cx:tp[0],cy:tp[1],r:5,fill:"white",stroke:"#111","stroke-width":2});
 
-// Board measurement area
-svgEl(exploded,"rect",{
-x:0,y:0,width:600,height:410,
-fill:"transparent","pointer-events":"all"
-}).setAttribute("id","touchArea");
+zoom.onpointerdown=recordTouch;
+}
 
-exploded.onclick=recordTouch;
+function rotatePoint(x,y,angle){
+const rad=angle*Math.PI/180;
+return {
+x:x*Math.cos(rad)-y*Math.sin(rad),
+y:x*Math.sin(rad)+y*Math.cos(rad)
+};
 }
 
 function recordTouch(e){
-if(lastAccuracy!==null)return;
+if(done||!geometry)return;
+const p=zoom.createSVGPoint();
+p.x=e.clientX;p.y=e.clientY;
+const pt=p.matrixTransform(zoom.getScreenCTM().inverse());
 
-const pt=exploded.createSVGPoint();
-pt.x=e.clientX;
-pt.y=e.clientY;
-const p=pt.matrixTransform(exploded.getScreenCTM().inverse());
+// Convert from the displayed SVG coordinates back into board coordinates.
+const dx=pt.x-geometry.x;
+const dy=pt.y-geometry.y;
+const distance=Math.hypot(dx,dy);
 
-const target=window.targetPoint;
-const dx=p.x-target.x;
-const dy=p.y-target.y;
-const distance=Math.sqrt(dx*dx+dy*dy);
-
-// 100% at exact centre; 0% at the maximum distance
-// from the centre to the edge of the selected target wedge.
 const accuracy=Math.max(0,Math.min(100,
-100*(1-distance/target.maxDistance)
+100*(1-distance/geometry.maxDistance)
 ));
 
-lastAccuracy=accuracy;
-
-document.getElementById("percentage").textContent=
-accuracy.toFixed(1)+"%";
-
+done=true;
+document.getElementById("percentage").textContent=accuracy.toFixed(1)+"%";
 document.getElementById("distance").textContent=
 "Distance from target centre: "+distance.toFixed(1)+" board units";
 
-attempts.push({
-target:mode.toUpperCase()+" "+number,
-accuracy:accuracy
-});
+make(zoom,"circle",{cx:pt.x,cy:pt.y,r:7,fill:"none",stroke:"#f4c542","stroke-width":3});
 
+attempts.push({target:mode.toUpperCase()+" "+number,accuracy});
 updateHistory();
-
-// Show where the user touched
-svgEl(exploded,"circle",{
-cx:p.x,cy:p.y,r:9,
-fill:"none",stroke:"#f4c542","stroke-width":4
-});
 }
 
 function updateHistory(){
@@ -350,26 +317,23 @@ const box=document.getElementById("history");
 box.innerHTML="";
 attempts.slice().reverse().forEach((a,i)=>{
 const row=document.createElement("div");
-row.className="historyItem";
-row.innerHTML="<span>"+a.target+" — Throw "+(attempts.length-i)+"</span><strong>"+a.accuracy.toFixed(1)+"%</strong>";
+const left=document.createElement("span");
+const right=document.createElement("strong");
+left.textContent=a.target+" — Throw "+(attempts.length-i);
+right.textContent=a.accuracy.toFixed(1)+"%";
+row.append(left,right);
 box.appendChild(row);
 });
 }
 
-function nextAttempt(){
-lastAccuracy=null;
-document.getElementById("percentage").textContent="--%";
-document.getElementById("distance").textContent="Touch the board to record your next throw.";
-drawExploded();
+function tryAgain(){
+buildZoom();
 }
-
-function backToBoard(){
-lastAccuracy=null;
+function changeTarget(){
 document.getElementById("training").style.display="none";
 document.getElementById("setup").style.display="block";
 window.scrollTo(0,0);
 }
-
 </script>
 </body>
 </html>
