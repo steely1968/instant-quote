@@ -1,359 +1,701 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111">
-<title>Darts Accuracy Trainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Darts Accuracy Training</title>
   <link rel="canonical" href="https://instant-quote.co.uk/1.html">
+
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;background:#111;color:#fff;font-family:Arial,sans-serif}
-body{overflow-x:hidden}
-header{background:#000;text-align:center;padding:12px;font-size:20px;font-weight:bold}
-.panel{background:#222;margin:8px;padding:10px;border-radius:8px}
-h2{text-align:center;font-size:15px;margin:4px 0 10px}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-button{background:#444;color:#fff;border:0;border-radius:6px;padding:12px 4px;font-weight:bold;font-size:14px}
-button.selected{background:#e7b438;color:#111}
-.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.numbers button{font-size:18px;padding:11px 2px}
-#targetName{text-align:center;color:#f4c542;font-size:22px;font-weight:bold;padding:10px}
-svg{display:block;width:100%;height:auto;touch-action:none}
-#fullBoard{max-width:560px;margin:auto}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#f2f2f2;
+color:#222;
+}
+header{
+background:#111;
+color:white;
+text-align:center;
+padding:17px 10px;
+}
+header h1{font-size:25px}
+header p{font-size:13px;margin-top:5px;color:#ccc}
+main{max-width:850px;margin:auto;padding:14px}
+.panel{
+background:white;
+border-radius:12px;
+padding:15px;
+margin-bottom:14px;
+box-shadow:0 2px 8px #00000012;
+}
+h2{font-size:20px;margin-bottom:12px}
+h3{font-size:17px;margin-bottom:9px}
+.muted{color:#666;font-size:13px;line-height:1.5}
+button{
+border:0;
+border-radius:8px;
+padding:12px 15px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+touch-action:manipulation;
+}
+button:active{transform:scale(.98)}
+.primary{background:#111;color:white;width:100%;margin-top:12px}
+.secondary{background:#e8e8e8;color:#222}
+.selected{background:#111!important;color:white!important}
+.type-buttons{display:flex;gap:8px;margin-bottom:14px}
+.type-buttons button{flex:1;background:#e8e8e8}
+.number-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:7px;
+margin:12px 0;
+}
+.number-grid button{background:#e8e8e8;padding:12px 4px}
+.board-preview{
+width:100%;
+max-width:430px;
+margin:12px auto 0;
+display:block;
+}
+.board-preview svg{width:100%;height:auto;display:block}
+.target-summary{
+background:#f0f0f0;
+border-radius:9px;
+padding:12px;
+text-align:center;
+margin-top:12px;
+font-weight:bold;
+}
 #training{display:none}
-#zoomTitle{text-align:center;color:#f4c542;font-size:23px;font-weight:bold;padding:7px}
-.instructions{text-align:center;font-size:13px;color:#ccc;line-height:1.4;padding:7px}
-#zoomBoard{width:100%;max-width:100%;background:#151515;border-radius:5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
-.stat{background:#333;padding:9px 2px;border-radius:5px}
-.stat strong{display:block;font-size:23px;color:#f4c542}
-.stat span{font-size:11px;color:#ccc}
-.result{text-align:center;background:#292929;padding:12px;border-radius:7px;margin-top:8px}
-.average{font-size:43px;color:#f4c542;font-weight:bold}
-.historyRow{display:flex;justify-content:space-between;background:#333;padding:9px;margin-top:5px;border-radius:5px;font-size:13px}
-.action{width:100%;background:#147b42;margin-top:8px}
-.secondary{width:100%;margin-top:6px}
+.training-heading{text-align:center;margin-bottom:10px}
+.training-heading h2{margin-bottom:5px}
+.target-label{
+font-size:19px;
+font-weight:bold;
+color:#a66a00;
+}
+.instruction{
+text-align:center;
+font-size:14px;
+margin:9px 0 12px;
+color:#555;
+}
+.dart-counter{
+display:flex;
+justify-content:center;
+gap:9px;
+margin:12px 0;
+}
+.dart-dot{
+width:42px;height:42px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+background:#e5e5e5;font-weight:bold;
+}
+.dart-dot.done{background:#111;color:white}
+.dart-dot.current{outline:3px solid #d69b27}
+.training-board{
+width:100%;
+overflow:hidden;
+background:#202020;
+border-radius:8px;
+touch-action:none;
+}
+.training-board svg{
+display:block;
+width:100%;
+height:auto;
+touch-action:none;
+}
+.board-hint{
+text-align:center;
+font-size:12px;
+color:#777;
+margin-top:8px;
+}
+.results{display:none;margin-top:14px}
+.result-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 5px;
+border-bottom:1px solid #eee;
+font-size:16px;
+}
+.result-row strong{font-size:21px}
+.average{
+background:#111;color:white;
+border-radius:10px;
+padding:16px;
+text-align:center;
+margin-top:12px;
+}
+.average strong{display:block;font-size:32px;margin-top:5px}
+#nextRound{display:none}
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+text-align:center;
+}
+.stat{
+background:#f1f1f1;
+border-radius:8px;
+padding:12px 5px;
+}
+.stat strong{display:block;font-size:23px;margin-bottom:4px}
+.stat span{font-size:11px;color:#666}
+.history-item{
+display:flex;justify-content:space-between;
+padding:10px 3px;border-bottom:1px solid #eee;
+font-size:14px;
+}
+footer{
+text-align:center;color:#777;
+font-size:12px;padding:18px;
+}
+@media(max-width:480px){
+main{padding:9px}
+.panel{padding:12px}
+header h1{font-size:22px}
+.number-grid{gap:5px}
+.number-grid button{padding:12px 2px;font-size:15px}
+}
 </style>
 </head>
+
 <body>
+<header>
+<h1>Darts Accuracy Training</h1>
+<p>Train your aim. Measure every dart. Improve your accuracy.</p>
+</header>
 
-<header>DARTS ACCURACY TRAINING</header>
+<main>
 
-<section id="setup" class="panel">
-<h2>SELECT TARGET TYPE</h2>
-<div class="modes">
-<button class="mode selected" data-mode="single">SINGLE</button>
-<button class="mode" data-mode="double">DOUBLE</button>
-<button class="mode" data-mode="treble">TREBLE</button>
+<section id="setup">
+<div class="panel">
+<h2>Choose your target</h2>
+<p class="muted">Select the type of target and the number you want to practise.</p>
+
+<h3 style="margin-top:15px">Target type</h3>
+<div class="type-buttons">
+<button data-type="single" class="selected" onclick="chooseType('single',this)">Single</button>
+<button data-type="double" onclick="chooseType('double',this)">Double</button>
+<button data-type="treble" onclick="chooseType('treble',this)">Treble</button>
 </div>
-<h2 style="margin-top:15px">SELECT NUMBER</h2>
-<div class="numbers" id="numbers"></div>
-<div id="targetName">CHOOSE A TARGET</div>
-<svg id="fullBoard" viewBox="0 0 600 600"></svg>
-<button class="action" onclick="startTraining()">START TRAINING</button>
+
+<h3>Choose number</h3>
+<div class="number-grid" id="numberGrid"></div>
+
+<div class="target-summary" id="targetSummary">
+Selected target: Single 20
+</div>
+
+<div class="board-preview">
+<svg id="previewBoard" viewBox="0 0 600 600" aria-label="Dartboard target preview"></svg>
+</div>
+
+<button class="primary" onclick="startTraining()">START TRAINING</button>
+</div>
 </section>
 
 <section id="training">
 <div class="panel">
-<div id="zoomTitle"></div>
-<div class="instructions">
-THREE DARTS AT YOUR TARGET<br>
-Touch anywhere on the enlarged board to record each dart.
+<div class="training-heading">
+<h2>Accuracy training</h2>
+<div class="target-label" id="trainingTarget"></div>
+<p class="muted" id="neighbourText"></p>
 </div>
-<svg id="zoomBoard" viewBox="0 0 600 620"></svg>
-<div class="instructions" id="dartNumber">DART 1 OF 3</div>
+
+<div class="dart-counter">
+<div class="dart-dot current" id="dot1">1</div>
+<div class="dart-dot" id="dot2">2</div>
+<div class="dart-dot" id="dot3">3</div>
+</div>
+
+<p class="instruction" id="instruction">
+Touch the board where your first dart lands.
+</p>
+
+<div class="training-board">
+<svg id="trainingBoard"
+viewBox="175 20 250 560"
+preserveAspectRatio="xMidYMid meet"
+aria-label="Enlarged dartboard training target">
+</svg>
+</div>
+<p class="board-hint">Touch the board once for each dart. No button needed between throws.</p>
+
+<div id="results" class="results">
+<h3>Round results</h3>
+<div class="result-row">
+<span>Dart 1</span><strong id="result1">—</strong>
+</div>
+<div class="result-row">
+<span>Dart 2</span><strong id="result2">—</strong>
+</div>
+<div class="result-row">
+<span>Dart 3</span><strong id="result3">—</strong>
+</div>
+<div class="average">
+ROUND AVERAGE
+<strong id="roundAverage">—</strong>
+</div>
+<button class="primary" id="nextRound" onclick="startNextRound()">NEXT ROUND</button>
+</div>
 </div>
 
 <div class="panel">
-<div class="stats">
-<div class="stat"><strong id="d1">--</strong><span>DART 1</span></div>
-<div class="stat"><strong id="d2">--</strong><span>DART 2</span></div>
-<div class="stat"><strong id="d3">--</strong><span>DART 3</span></div>
+<h3>Training statistics</h3>
+<div class="stats-grid">
+<div class="stat">
+<strong id="roundCount">0</strong>
+<span>ROUNDS</span>
 </div>
-<div class="result">
-<div style="font-size:12px;color:#bbb">ROUND AVERAGE</div>
-<div class="average" id="average">--%</div>
-<div id="distance" style="font-size:12px;color:#ccc">Waiting for first dart</div>
+<div class="stat">
+<strong id="overallAverage">—</strong>
+<span>OVERALL AVERAGE</span>
 </div>
-<button class="action" id="nextRound" onclick="nextRound()" style="display:none">NEXT ROUND — SAME TARGET</button>
-<button class="secondary" onclick="changeTarget()">CHANGE TARGET</button>
+<div class="stat">
+<strong id="bestAverage">—</strong>
+<span>BEST ROUND</span>
+</div>
+</div>
 </div>
 
 <div class="panel">
-<h2>TRAINING HISTORY</h2>
-<div id="history">No completed rounds yet.</div>
+<h3>Round history</h3>
+<div id="history">
+<p class="muted">Your completed rounds will appear here.</p>
+</div>
+<button class="secondary" style="width:100%;margin-top:12px" onclick="backToSetup()">CHANGE TARGET</button>
 </div>
 </section>
 
+</main>
+
+<footer>Timber Craft Works · Darts Accuracy Training</footer>
+
 <script>
 const NS="http://www.w3.org/2000/svg";
-const numbers=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 
-let mode="single";
-let target=null;
-let roundDarts=[];
-let history=[];
-let finished=false;
-let targetGeometry=null;
+const order=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 
-const full=document.getElementById("fullBoard");
-const zoom=document.getElementById("zoomBoard");
-
-function el(parent,tag,attrs){
-const e=document.createElementNS(NS,tag);
-Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
-parent.appendChild(e);
-return e;
-}
-function polar(cx,cy,r,a){
-const t=(a-90)*Math.PI/180;
-return [cx+r*Math.cos(t),cy+r*Math.sin(t)];
-}
-function sector(cx,cy,r1,r2,a1,a2){
-const p1=polar(cx,cy,r2,a1),p2=polar(cx,cy,r2,a2);
-const p3=polar(cx,cy,r1,a2),p4=polar(cx,cy,r1,a1);
-return `M${p1[0]} ${p1[1]} A${r2} ${r2} 0 0 1 ${p2[0]} ${p2[1]} L${p3[0]} ${p3[1]} A${r1} ${r1} 0 0 0 ${p4[0]} ${p4[1]} Z`;
-}
-function label(parent,x,y,value,size,fill="white"){
-const t=el(parent,"text",{x,y,fill,"font-size":size,"font-weight":"bold","text-anchor":"middle","dominant-baseline":"middle"});
-t.textContent=value;
-return t;
-}
-const rings={
-double:[230,250],
-treble:[135,155],
-single:[155,230]
+// Approximate regulation board dimensions, represented in SVG units.
+// The outside edge of the double ring is 170mm from the centre.
+const R={
+bull:9.34,
+outerBull:23.38,
+trebleInner:145.59,
+trebleOuter:157.35,
+doubleInner:238.24,
+outer:250
 };
 
-function drawProperBoard(parent,cx,cy,scale,highlight){
-parent.innerHTML="";
-el(parent,"circle",{cx,cy,r:254*scale,fill:"#111",stroke:"#aaa","stroke-width":2});
+const MM_PER_UNIT=170/250;
 
-numbers.forEach((n,i)=>{
-const a=i*18-9,b=a+18,red=i%2===0;
-const bands=[
-["double",230,250,red?"#c82d32":"#16834b"],
-["single",155,230,red?"#171717":"#eee5d4"],
-["treble",135,155,red?"#c82d32":"#16834b"],
-["inner",35,135,red?"#171717":"#eee5d4"]
-];
-bands.forEach(([type,r1,r2,col])=>{
-const active=highlight&&n===target&&type===mode;
-el(parent,"path",{
-d:sector(cx,cy,r1*scale,r2*scale,a,b),
-fill:active?"#f4c542":col,
-stroke:active?"#fff":"#090909",
-"stroke-width":active?3:1.5
-});
-});
-const p=polar(cx,cy,270*scale,i*18);
-label(parent,p[0],p[1],n,19*scale);
-});
-el(parent,"circle",{cx,cy,r:35*scale,fill:"#16834b",stroke:"#111","stroke-width":2});
-el(parent,"circle",{cx,cy,r:16*scale,fill:"#c82d32",stroke:"#111","stroke-width":2});
+let selectedType="single";
+let selectedNumber=20;
+let darts=[];
+let roundNumber=0;
+let history=[];
+let targetCentre={x:300,y:300};
+let acceptingDarts=false;
+
+function svgEl(name,attrs={},parent){
+const el=document.createElementNS(NS,name);
+Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+if(parent)parent.appendChild(el);
+return el;
 }
 
-drawProperBoard(full,300,300,1,true);
+function polar(r,a){
+const rad=a*Math.PI/180;
+return {x:300+r*Math.sin(rad),y:300-r*Math.cos(rad)};
+}
 
-const numberBox=document.getElementById("numbers");
+function sectorPath(r1,r2,a1,a2){
+const p1=polar(r2,a1),p2=polar(r2,a2);
+const p3=polar(r1,a2),p4=polar(r1,a1);
+const large=(a2-a1)>180?1:0;
+return [
+`M ${p1.x} ${p1.y}`,
+`A ${r2} ${r2} 0 ${large} 1 ${p2.x} ${p2.y}`,
+`L ${p3.x} ${p3.y}`,
+`A ${r1} ${r1} 0 ${large} 0 ${p4.x} ${p4.y}`,
+"Z"
+].join(" ");
+}
+
+function targetRadii(){
+if(selectedType==="double")return [R.doubleInner,R.outer];
+if(selectedType==="treble")return [R.trebleInner,R.trebleOuter];
+return [R.trebleOuter,R.doubleInner];
+}
+
+function ringBands(){
+return [
+{inner:R.doubleInner,outer:R.outer,type:"double"},
+{inner:R.trebleOuter,outer:R.doubleInner,type:"outerSingle"},
+{inner:R.trebleInner,outer:R.trebleOuter,type:"treble"},
+{inner:R.outerBull,outer:R.trebleInner,type:"innerSingle"}
+];
+}
+
+function sectorColour(index,band){
+const odd=index%2===0;
+if(band==="double"||band==="treble")return odd?"#bd2525":"#202020";
+return odd?"#202020":"#bd2525";
+}
+
+function drawFullBoard(){
+const svg=document.getElementById("previewBoard");
+svg.innerHTML="";
+
+svgEl("circle",{cx:300,cy:300,r:258,fill:"#202020"},svg);
+svgEl("circle",{cx:300,cy:300,r:250,fill:"#111"},svg);
+
+order.forEach((num,i)=>{
+const a=i*18;
+ringBands().forEach(b=>{
+const path=svgEl("path",{
+d:sectorPath(b.inner,b.outer,a-9,a+9),
+fill:sectorColour(i,b.type),
+stroke:"#d0d0d0",
+"stroke-width":"1"
+},svg);
+
+if(num===selectedNumber && b.type===selectedType){
+path.setAttribute("stroke","#ffd34e");
+path.setAttribute("stroke-width","5");
+}
+});
+
+const p=polar(272,a);
+const t=svgEl("text",{
+x:p.x,y:p.y+7,
+"text-anchor":"middle",
+"font-size":"22",
+"font-weight":"bold",
+fill:"white"
+},svg);
+t.textContent=num;
+});
+
+svgEl("circle",{cx:300,cy:300,r:R.outerBull,fill:"#bd2525",stroke:"#ddd","stroke-width":"1"},svg);
+svgEl("circle",{cx:300,cy:300,r:R.bull,fill:"#1c9b54",stroke:"#ddd","stroke-width":"1"},svg);
+
+const centreIndex=order.indexOf(selectedNumber);
+const [r1,r2]=targetRadii();
+const mid=(r1+r2)/2;
+const p=polar(mid,centreIndex*18);
+svgEl("circle",{cx:p.x,cy:p.y,r:8,fill:"none",stroke:"#ffd34e","stroke-width":"4"},svg);
+}
+
+function makeNumberButtons(){
+const grid=document.getElementById("numberGrid");
+grid.innerHTML="";
 for(let n=1;n<=20;n++){
 const b=document.createElement("button");
 b.textContent=n;
+if(n===selectedNumber)b.classList.add("selected");
 b.onclick=()=>{
-target=n;
-document.querySelectorAll(".numbers button").forEach(x=>x.classList.remove("selected"));
-b.classList.add("selected");
-updateTarget();
-drawProperBoard(full,300,300,1,true);
+selectedNumber=n;
+[...grid.children].forEach(x=>x.classList.toggle("selected",Number(x.textContent)===n));
+updateSelection();
 };
-numberBox.appendChild(b);
+grid.appendChild(b);
 }
-document.querySelectorAll(".mode").forEach(b=>{
-b.onclick=()=>{
-mode=b.dataset.mode;
-document.querySelectorAll(".mode").forEach(x=>x.classList.remove("selected"));
-b.classList.add("selected");
-updateTarget();
-drawProperBoard(full,300,300,1,true);
-};
+}
+
+function chooseType(type,button){
+selectedType=type;
+document.querySelectorAll(".type-buttons button").forEach(b=>b.classList.remove("selected"));
+button.classList.add("selected");
+updateSelection();
+}
+
+function updateSelection(){
+document.getElementById("targetSummary").textContent=
+`Selected target: ${capitalise(selectedType)} ${selectedNumber}`;
+drawFullBoard();
+}
+
+function capitalise(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function drawTrainingBoard(){
+const svg=document.getElementById("trainingBoard");
+svg.innerHTML="";
+
+// Dark background outside the three enlarged adjoining wedges.
+svgEl("rect",{x:0,y:0,width:600,height:600,fill:"#202020"},svg);
+
+const index=order.indexOf(selectedNumber);
+const rotation=-index*18;
+
+const group=svgEl("g",{
+transform:`rotate(${rotation} 300 300)`
+},svg);
+
+// Draw exactly the two neighbouring wedges and the selected wedge.
+[-1,0,1].forEach(offset=>{
+const a1=offset*18-9;
+const a2=offset*18+9;
+const actualIndex=(index+offset+20)%20;
+
+ringBands().forEach(b=>{
+const path=svgEl("path",{
+d:sectorPath(b.inner,b.outer,a1,a2),
+fill:sectorColour(actualIndex,b.type),
+stroke:"#eeeeee",
+"stroke-width":"1.5"
+},group);
+
+// Highlight the selected scoring ring only.
+if(offset===0 && b.type===selectedType){
+path.setAttribute("stroke","#ffcf40");
+path.setAttribute("stroke-width","5");
+}
 });
-function updateTarget(){
-document.getElementById("targetName").textContent=
-target?mode.toUpperCase()+" "+target:"CHOOSE A TARGET";
+
+// Outer number label for each of the three wedges.
+const p=polar(270,offset*18);
+const t=svgEl("text",{
+x:p.x,y:p.y+9,
+"text-anchor":"middle",
+"font-size":"30",
+"font-weight":"bold",
+fill:"white",
+stroke:"#111",
+"stroke-width":"0.8",
+"paint-order":"stroke"
+},group);
+t.textContent=order[actualIndex];
+});
+
+// Bull areas remain circular and centred on the real board centre.
+svgEl("circle",{
+cx:300,cy:300,r:R.outerBull,
+fill:"#bd2525",stroke:"#eee","stroke-width":"1.5"
+},group);
+
+svgEl("circle",{
+cx:300,cy:300,r:R.bull,
+fill:"#159b50",stroke:"#eee","stroke-width":"1.5"
+},group);
+
+// Exact centre of the selected scoring segment.
+const [r1,r2]=targetRadii();
+const mid=(r1+r2)/2;
+targetCentre={x:300,y:300-mid};
+
+// Small centre marker for the selected target.
+svgEl("circle",{
+cx:targetCentre.x,
+cy:targetCentre.y,
+r:4,
+fill:"#fff",
+stroke:"#111",
+"stroke-width":"1"
+},group);
+
+// Draw the target's centre marker ring.
+svgEl("circle",{
+cx:targetCentre.x,
+cy:targetCentre.y,
+r:11,
+fill:"none",
+stroke:"#ffcf40",
+"stroke-width":"2.5"
+},group);
+}
+
+function getNeighbours(){
+const i=order.indexOf(selectedNumber);
+return [
+order[(i+19)%20],
+selectedNumber,
+order[(i+1)%20]
+];
 }
 
 function startTraining(){
-if(!target){alert("Please select a number.");return}
 document.getElementById("setup").style.display="none";
 document.getElementById("training").style.display="block";
-document.getElementById("zoomTitle").textContent=mode.toUpperCase()+" "+target;
-startRound();
+
+document.getElementById("trainingTarget").textContent=
+`${capitalise(selectedType)} ${selectedNumber}`;
+
+const neighbours=getNeighbours();
+document.getElementById("neighbourText").textContent=
+`Training wedges: ${neighbours.join(" · ")}`;
+
+drawTrainingBoard();
+startNextRound();
 window.scrollTo(0,0);
 }
 
-function startRound(){
-roundDarts=[];
-finished=false;
+function startNextRound(){
+darts=[];
+acceptingDarts=true;
+
+document.getElementById("results").style.display="none";
 document.getElementById("nextRound").style.display="none";
-["d1","d2","d3"].forEach(id=>document.getElementById(id).textContent="--");
-document.getElementById("average").textContent="--%";
-document.getElementById("distance").textContent="Waiting for first dart";
-drawZoom();
-updateDartNumber();
+document.getElementById("instruction").textContent=
+"Touch the board where your first dart lands.";
+
+for(let i=1;i<=3;i++){
+const dot=document.getElementById("dot"+i);
+dot.classList.remove("done","current");
+}
+document.getElementById("dot1").classList.add("current");
 }
 
-function rotate(x,y,a){
-const t=a*Math.PI/180;
-return {x:x*Math.cos(t)-y*Math.sin(t),y:x*Math.sin(t)+y*Math.cos(t)};
+function calculateAccuracy(distanceMm){
+/*
+Distance-based accuracy:
+100% at the exact target centre.
+Smooth exponential reduction as distance increases.
+65mm is the decay distance.
+A minimum of 0.1% guarantees a positive score.
+*/
+const percentage=100*Math.exp(-distanceMm/65);
+return Math.max(0.1,Math.min(100,percentage));
 }
 
-function drawZoom(){
-zoom.innerHTML="";
+function registerDart(event){
+if(!acceptingDarts || darts.length>=3)return;
 
-// Three full neighbouring wedges, retaining the actual 18-degree
-// sectors and all scoring rings. Selected wedge remains central.
-const index=numbers.indexOf(target);
-const previous=numbers[(index+19)%20];
-const next=numbers[(index+1)%20];
+event.preventDefault();
 
-// Three adjacent wedges, 54 degrees total, enlarged to fill width.
-const cx=300,cy=305;
-const scale=2.0;
-const rotation=-(index*18);
-const g=el(zoom,"g",{transform:`translate(${cx} ${cy}) rotate(${rotation})`});
+const svg=document.getElementById("trainingBoard");
+const point=svg.createSVGPoint();
+point.x=event.clientX;
+point.y=event.clientY;
 
-// A proper circular board segment with full rings.
-const outer=250*scale;
-el(g,"circle",{cx:0,cy:0,r:outer,fill:"#111",stroke:"#aaa","stroke-width":2});
+const matrix=svg.getScreenCTM();
+if(!matrix)return;
 
-numbers.forEach((n,i)=>{
-const a=i*18-9,b=i*18+9,red=i%2===0;
-const bands=[
-["double",230,250,red?"#c82d32":"#16834b"],
-["single",155,230,red?"#171717":"#eee5d4"],
-["treble",135,155,red?"#c82d32":"#16834b"],
-["inner",35,135,red?"#171717":"#eee5d4"]
-];
-bands.forEach(([type,r1,r2,col])=>{
-const active=n===target&&type===mode;
-el(g,"path",{
-d:sector(0,0,r1*scale,r2*scale,a,b),
-fill:active?"#f4c542":col,
-stroke:active?"#fff":"#080808",
-"stroke-width":active?3:1
-});
-});
-const p=polar(0,0,270*scale,i*18);
-label(g,p[0],p[1],n,34);
+const local=point.matrixTransform(matrix.inverse());
+
+// The SVG and target centre use the same coordinates.
+const dx=local.x-targetCentre.x;
+const dy=local.y-targetCentre.y;
+
+// Convert SVG distance to real board millimetres.
+const distanceUnits=Math.sqrt(dx*dx+dy*dy);
+const distanceMm=distanceUnits*MM_PER_UNIT;
+
+const accuracy=calculateAccuracy(distanceMm);
+
+darts.push({
+distanceMm,
+accuracy
 });
 
-el(g,"circle",{cx:0,cy:0,r:35*scale,fill:"#16834b",stroke:"#111","stroke-width":2});
-el(g,"circle",{cx:0,cy:0,r:16*scale,fill:"#c82d32",stroke:"#111","stroke-width":2});
+const dartNumber=darts.length;
+const dot=document.getElementById("dot"+dartNumber);
+dot.classList.remove("current");
+dot.classList.add("done");
 
-// The actual target centre and radius in the unscaled board system.
-const [r1,r2]=rings[mode];
-targetGeometry={
-cx:cx,cy:cy,
-rotation:rotation,
-centreRadius:(r1+r2)/2,
-maxDistance:Math.sqrt(
-Math.pow((r2-r1)/2,2)+
-Math.pow(((r1+r2)/2)*Math.sin(9*Math.PI/180),2)
-)*scale
-};
-
-// Add a small centre marker for the target segment.
-const mid=(r1+r2)/2*scale;
-const p=polar(0,0,mid,0);
-el(g,"circle",{cx:p[0],cy:p[1],r:7,fill:"#fff",stroke:"#111","stroke-width":2});
-
-// Touch surface covers the entire visible training board.
-const touch=el(zoom,"rect",{
-x:0,y:0,width:600,height:620,fill:"transparent"
-});
-touch.setAttribute("pointer-events","all");
+if(dartNumber<3){
+document.getElementById("dot"+(dartNumber+1)).classList.add("current");
+document.getElementById("instruction").textContent=
+`Dart ${dartNumber} recorded. Touch for dart ${dartNumber+1}.`;
+}else{
+finishRound();
+}
 }
 
-function updateDartNumber(){
-const next=roundDarts.length+1;
-document.getElementById("dartNumber").textContent=
-next<=3?"DART "+next+" OF 3":"ROUND COMPLETE";
-}
+function finishRound(){
+acceptingDarts=false;
 
-zoom.addEventListener("pointerdown",recordDart);
+const average=darts.reduce((sum,d)=>sum+d.accuracy,0)/3;
 
-function recordDart(e){
-if(finished||roundDarts.length>=3)return;
-e.preventDefault();
+document.getElementById("result1").textContent=
+darts[0].accuracy.toFixed(1)+"%";
+document.getElementById("result2").textContent=
+darts[1].accuracy.toFixed(1)+"%";
+document.getElementById("result3").textContent=
+darts[2].accuracy.toFixed(1)+"%";
 
-const p=zoom.createSVGPoint();
-p.x=e.clientX;p.y=e.clientY;
-const point=p.matrixTransform(zoom.getScreenCTM().inverse());
+document.getElementById("roundAverage").textContent=
+average.toFixed(1)+"%";
 
-// Reverse the zoom group's transform to recover original board position.
-const dx=point.x-targetGeometry.cx;
-const dy=point.y-targetGeometry.cy;
-const original=rotate(dx,dy,-targetGeometry.rotation);
+document.getElementById("instruction").textContent=
+"All three darts recorded. Your round is complete.";
 
-const [r1,r2]=rings[mode];
-const centre=(r1+r2)/2;
-const distance=Math.hypot(original.x,original.y-centre*2);
-// Target is on the upper side of the central wedge.
-const accuracy=Math.max(0,Math.min(100,
-100*(1-distance/targetGeometry.maxDistance)
-));
-
-roundDarts.push(accuracy);
-
-const id="d"+roundDarts.length;
-document.getElementById(id).textContent=accuracy.toFixed(1)+"%";
-
-// Mark the user's actual touch location.
-el(zoom,"circle",{
-cx:point.x,cy:point.y,r:9,
-fill:"none",stroke:"#f4c542","stroke-width":4
-});
-
-const avg=roundDarts.reduce((a,b)=>a+b,0)/roundDarts.length;
-document.getElementById("average").textContent=avg.toFixed(1)+"%";
-document.getElementById("distance").textContent=
-"Dart "+roundDarts.length+" accuracy: "+accuracy.toFixed(1)+"%";
-
-updateDartNumber();
-
-if(roundDarts.length===3){
-finished=true;
-history.push({
-target:mode.toUpperCase()+" "+target,
-darts:[...roundDarts],
-average:avg
-});
-updateHistory();
+document.getElementById("results").style.display="block";
 document.getElementById("nextRound").style.display="block";
+
+roundNumber++;
+history.unshift({
+round:roundNumber,
+average,
+darts:darts.map(d=>d.accuracy)
+});
+
+updateStatistics();
+updateHistory();
+
+document.getElementById("results").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
 }
+
+function updateStatistics(){
+const averages=history.map(h=>h.average);
+const allDarts=history.flatMap(h=>h.darts);
+
+const overall=allDarts.reduce((a,b)=>a+b,0)/allDarts.length;
+const best=Math.max(...averages);
+
+document.getElementById("roundCount").textContent=history.length;
+document.getElementById("overallAverage").textContent=
+overall.toFixed(1)+"%";
+document.getElementById("bestAverage").textContent=
+best.toFixed(1)+"%";
 }
 
 function updateHistory(){
 const box=document.getElementById("history");
 box.innerHTML="";
-history.slice().reverse().forEach((h,i)=>{
+
+history.forEach(h=>{
 const row=document.createElement("div");
+row.className="history-item";
+
 const left=document.createElement("span");
+left.textContent=`Round ${h.round}`;
+
 const right=document.createElement("strong");
-left.textContent=h.target+" — Round "+(history.length-i);
 right.textContent=h.average.toFixed(1)+"%";
+
 row.append(left,right);
 box.appendChild(row);
 });
 }
 
-function nextRound(){startRound()}
-function changeTarget(){
+function backToSetup(){
+acceptingDarts=false;
 document.getElementById("training").style.display="none";
 document.getElementById("setup").style.display="block";
 window.scrollTo(0,0);
 }
+
+document.getElementById("trainingBoard").addEventListener(
+"pointerdown",
+registerDart,
+{passive:false}
+);
+
+makeNumberButtons();
+drawFullBoard();
 </script>
 </body>
 </html>
