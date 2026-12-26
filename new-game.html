@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two Player Dartboard Ownership Game">
+<title>Two Player Darts</title>
+<link rel="canonical" href="https://darts-academy.com/2app.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f1f1;color:#222;overflow-x:hidden}
+header{background:#111;color:white;text-align:center;padding:7px 8px;position:relative}
+header h1{font-size:20px}
+header p{font-size:11px;color:#ccc;margin-top:2px}
+.home-link{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:white;text-decoration:none;font-size:10px;font-weight:bold;padding:3px 6px;border:1px solid #777;border-radius:5px}
+main{width:100%;max-width:650px;margin:auto;padding:4px}
+.panel{background:white;border-radius:10px;padding:7px;margin-bottom:5px;box-shadow:0 2px 6px #0001}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.player{border:2px solid #ddd;border-radius:8px;padding:4px 3px;text-align:center}
+.player.active{border-color:#d49b29;background:#fff9e9}
+.player-name{font-size:12px;font-weight:bold;cursor:pointer;padding:2px;border-radius:5px}
+.player-name:active{background:#eee}
+.remaining{font-size:30px;font-weight:bold;margin:0;font-variant-numeric:tabular-nums}
+.player.active .remaining{color:#a36a00}
+.visit{font-size:10px;color:#666}
+.pot-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}
+.pot-box{background:#f1f1f1;border-radius:8px;padding:5px}
+.pot-box span{display:block;font-size:10px;color:#666}
+.pot-box strong{display:block;font-size:23px;margin-top:2px;font-variant-numeric:tabular-nums}
+.pot-value{color:#a36a00}
+.target-value{color:#218b50}
+.turn-heading{text-align:center;font-weight:bold;font-size:14px;margin-bottom:5px}
+.dart-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.dart-slot{background:#eee;border-radius:7px;padding:5px 3px;text-align:center;min-height:43px;overflow-wrap:anywhere}
+.dart-slot strong{display:block;font-size:15px}
+.dart-slot span{font-size:10px;color:#777}
+.game-message{text-align:center;font-size:12px;color:#555;margin-top:4px;min-height:15px}
+.checkout{text-align:center;font-weight:bold;color:#a36a00;margin-top:4px;font-size:12px}
+.board-panel{padding:5px;overflow:hidden}
+.board-wrap{width:100%;aspect-ratio:1/1;background:#171717;border-radius:9px;overflow:hidden;touch-action:none;position:relative}
+#board{display:block;width:100%;height:100%;touch-action:none}
+.darts-logo{position:absolute;top:8px;right:8px;width:55px;height:55px;object-fit:contain;z-index:2;pointer-events:none}
+.board-instruction{text-align:center;font-size:11px;color:#666;padding:5px 4px 2px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button{border:0;border-radius:8px;padding:9px 8px;font-size:13px;font-weight:bold;cursor:pointer;touch-action:manipulation}
+.primary{background:#111;color:white}
+.secondary{background:#e8e8e8;color:#222}
+button:disabled{opacity:.4;cursor:not-allowed}
+footer{text-align:center;color:#777;font-size:10px;padding:5px}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:11px;margin-top:5px}
+.legend-item{display:flex;align-items:center;gap:5px}
+.colour-dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.blue-dot{background:#2584ee}
+.gold-dot{background:#FFD400}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;align-items:center;justify-content:center;padding:15px}
+.modal-overlay.open{display:flex}
+.modal-box{background:white;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;border-radius:12px;padding:18px;box-shadow:0 5px 25px #0005}
+.modal-box h2{font-size:20px;text-align:center;margin-bottom:14px}
+.modal-box p{font-size:14px;line-height:1.5;margin-bottom:10px}
+.modal-actions{display:flex;gap:8px;margin-top:16px}
+.modal-actions button{flex:1;padding:12px 8px}
+.modal-close{background:#e8e8e8;color:#222}
+.modal-confirm{background:#111;color:white}
+@media(min-width:600px){main{padding:8px}.board-panel{padding:8px}}
+</style>
+</head>
+
+<body>
+<header>
+<a class="home-link" href="https://darts-academy.com">⌂ HOME</a>
+<h1>TWO PLAYER DARTS</h1>
+<p>Claim the Board · Own the Points · Win the Pot</p>
+</header>
+
+<main>
+<div class="panel">
+<div class="scores">
+<div class="player active" id="playerBox0">
+<div class="player-name" id="playerName0">PLAYER 1</div>
+<div class="remaining" id="score0">0</div>
+<div class="visit" id="visit0">Your turn</div>
+</div>
+<div class="player" id="playerBox1">
+<div class="player-name" id="playerName1">PLAYER 2</div>
+<div class="remaining" id="score1">0</div>
+<div class="visit" id="visit1">Waiting</div>
+</div>
+</div>
+<div class="legend">
+<div class="legend-item"><span class="colour-dot blue-dot"></span>PLAYER 1 OWNED</div>
+<div class="legend-item"><span class="colour-dot gold-dot"></span>PLAYER 2 OWNED</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="pot-panel">
+<div class="pot-box">
+<span>REMAINING POT</span>
+<strong class="pot-value" id="potRemaining">1545</strong>
+</div>
+<div class="pot-box">
+<span>WINNING TARGET</span>
+<strong class="target-value">788</strong>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="turn-heading" id="turnHeading">PLAYER 1 — YOUR TURN</div>
+<div class="dart-slots">
+<div class="dart-slot"><strong id="dart1">—</strong><span>DART 1</span></div>
+<div class="dart-slot"><strong id="dart2">—</strong><span>DART 2</span></div>
+<div class="dart-slot"><strong id="dart3">—</strong><span>DART 3</span></div>
+</div>
+<div class="game-message" id="message">Touch the dartboard to start.</div>
+<div class="checkout" id="checkout"></div>
+</div>
+
+<div class="panel board-panel">
+<div class="board-wrap">
+<svg id="board" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+<img src="/images/darts-logo.webp" class="darts-logo" alt="Darts Logo">
+</div>
+<div class="board-instruction" id="boardInstruction">Touch the board to magnify that area.</div>
+</div>
+
+<div class="panel">
+<div class="controls">
+<button class="secondary" id="undoButton" type="button">UNDO LAST DART</button>
+<button class="primary" id="newGameButton" type="button">NEW GAME</button>
+<button class="secondary" id="rulesButton" type="button">GAME RULES</button>
+</div>
+</div>
+</main>
+
+<footer>Darts · Two Player · Board Ownership Game</footer>
+
+<div class="modal-overlay" id="newGameModal">
+<div class="modal-box" role="dialog" aria-modal="true">
+<h2>START NEW GAME?</h2>
+<p>Are you sure you want to start a new game?</p>
+<p>All scores, claimed areas and dart markers will be cleared.</p>
+<div class="modal-actions">
+<button class="modal-close" id="cancelNewGame" type="button">CANCEL</button>
+<button class="modal-confirm" id="confirmNewGame" type="button">START GAME</button>
+</div>
+</div>
+</div>
+
+<div class="modal-overlay" id="rulesModal">
+<div class="modal-box" role="dialog" aria-modal="true">
+<h2>GAME RULES</h2>
+<p><strong>Starting total:</strong> 1,545 points.</p>
+<p>Each player throws 3 darts per turn.</p>
+<p>Each scoring area can only be claimed once throughout the game.</p>
+<p>Player 1 claimed areas turn BLUE. Player 2 claimed areas turn GOLD.</p>
+<p>Upper single and lower single are separate scoring areas.</p>
+<p><strong>Unclaimed area:</strong> The thrower claims it. Points move from the pot to that player.</p>
+<p><strong>Opponent's area:</strong> Points transfer from the thrower to the owner. The thrower can only pay what they have available.</p>
+<p><strong>Your own area:</strong> No points change.</p>
+<p>The total of both players' scores and the pot always remains 1,545.</p>
+<p>The first player to reach 788 points wins.</p>
+<div class="modal-actions">
+<button class="modal-confirm" id="closeRules" type="button">CLOSE RULES</button>
+</div>
+</div>
+</div>
+
+<script>
+"use strict";
+
+const NS="http://www.w3.org/2000/svg";
+const ORDER=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+const R={outer:250,doubleInner:230,trebleOuter:157.35,trebleInner:135,outerBull:23.38,bull:9.34};
+const FULL_VIEW="0 0 600 600";
+const WIN_TARGET=788;
+const STARTING_POT=1545;
+const PLAYER_COLOURS=["#2584ee","#FFD400"];
+
+let playerNames=["PLAYER 1","PLAYER 2"];
+let scores=[0,0];
+let pot=STARTING_POT;
+let player=0;
+let darts=[];
+let dartsThisTurn=0;
+let phase="aim";
+let markers=[];
+let claimed={};
+let gameOver=false;
+let snapshots=[];
+let clearMarkersOnNextThrow=false;
+
+const svg=document.getElementById("board");
+
+function el(name,attrs,parent){
+const e=document.createElementNS(NS,name);
+Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+if(parent)parent.appendChild(e);
+return e;
+}
+
+function polar(r,a){
+const t=a*Math.PI/180;
+return{x:300+r*Math.sin(t),y:300-r*Math.cos(t)};
+}
+
+function ringPath(r1,r2,a1,a2){
+const p1=polar(r2,a1),p2=polar(r2,a2),p3=polar(r1,a2),p4=polar(r1,a1);
+return `M${p1.x} ${p1.y} A${r2} ${r2} 0 0 1 ${p2.x} ${p2.y} L${p3.x} ${p3.y} A${r1} ${r1} 0 0 0 ${p4.x} ${p4.y} Z`;
+}
+
+function wedgeColour(i,ring){
+const even=i%2===0;
+return ring==="double"||ring==="treble"?(even?"#c72c32":"#218b50"):(even?"#171717":"#e9e7dd");
+}
+
+function sectorAt(x,y){
+let angle=Math.atan2(x-300,300-y)*180/Math.PI;
+if(angle<0)angle+=360;
+const index=Math.floor((angle+9)/18)%20;
+return{number:ORDER[index],index};
+}
+
+function scoreAt(x,y){
+const dx=x-300,dy=y-300;
+const radius=Math.sqrt(dx*dx+dy*dy);
+if(radius>R.outer)return{score:0,label:"MISS",key:null};
+if(radius<=R.bull)return{score:50,label:"BULL 50",key:"innerBull"};
+if(radius<=R.outerBull)return{score:25,label:"OUTER BULL",key:"outerBull"};
+
+const sector=sectorAt(x,y);
+const number=sector.number,index=sector.index;
+
+if(radius>=R.doubleInner)return{score:number*2,label:"D"+number,key:"double-"+index};
+if(radius>R.trebleOuter)return{score:number,label:"U"+number,key:"upper-"+index};
+if(radius>=R.trebleInner)return{score:number*3,label:"T"+number,key:"treble-"+index};
+return{score:number,label:"L"+number,key:"lower-"+index};
+}
+
+function drawBoard(){
+svg.innerHTML="";
+el("circle",{cx:300,cy:300,r:258,fill:"#090909"},svg);
+el("circle",{cx:300,cy:300,r:250,fill:"#222"},svg);
+
+ORDER.forEach((num,i)=>{
+const angle=i*18;
+const rings=[
+{name:"double",inner:R.doubleInner,outer:R.outer},
+{name:"upper",inner:R.trebleOuter,outer:R.doubleInner},
+{name:"treble",inner:R.trebleInner,outer:R.trebleOuter},
+{name:"lower",inner:R.outerBull,outer:R.trebleInner}
+];
+
+rings.forEach(r=>{
+const key=r.name+"-"+i;
+let fill=wedgeColour(i,r.name);
+if(claimed[key]!==undefined)fill=PLAYER_COLOURS[claimed[key]];
+el("path",{d:ringPath(r.inner,r.outer,angle-9,angle+9),fill,stroke:"#aaa","stroke-width":"1"},svg);
+});
+
+const p=polar(273,angle);
+const t=el("text",{x:p.x,y:p.y+8,"text-anchor":"middle","font-size":"24","font-weight":"bold",fill:"white"},svg);
+t.textContent=num;
+});
+
+el("circle",{cx:300,cy:300,r:R.outerBull,fill:claimed.outerBull===undefined?"#c72c32":PLAYER_COLOURS[claimed.outerBull],stroke:"#ddd","stroke-width":"1"},svg);
+el("circle",{cx:300,cy:300,r:R.bull,fill:claimed.innerBull===undefined?"#218b50":PLAYER_COLOURS[claimed.innerBull],stroke:"#ddd","stroke-width":"1"},svg);
+
+markers.forEach(m=>el("circle",{cx:m.x,cy:m.y,r:6,fill:PLAYER_COLOURS[m.player],stroke:"#111","stroke-width":"2"},svg));
+}
+
+function setView(view){svg.setAttribute("viewBox",view)}
+
+function screenToBoard(event){
+const point=svg.createSVGPoint();
+point.x=event.clientX;
+point.y=event.clientY;
+const matrix=svg.getScreenCTM();
+if(!matrix)return null;
+const converted=point.matrixTransform(matrix.inverse());
+return{x:converted.x,y:converted.y};
+}
+
+function startZoom(point){
+phase="select";
+const size=190;
+const x=Math.max(0,Math.min(600-size,point.x-size/2));
+const y=Math.max(0,Math.min(600-size,point.y-size/2));
+setView(`${x} ${y} ${size} ${size}`);
+document.getElementById("boardInstruction").textContent="Select the exact scoring area where your dart landed.";
+document.getElementById("message").textContent="Choose the scoring area.";
+}
+
+function returnToNormal(){
+phase="aim";
+setView(FULL_VIEW);
+document.getElementById("boardInstruction").textContent="Touch the board to magnify that area.";
+drawBoard();
+}
+
+function saveSnapshot(){
+snapshots.push({
+scores:[...scores],pot,player,darts:[...darts],dartsThisTurn,
+claimed:{...claimed},markers:markers.map(m=>({...m})),
+gameOver,clearMarkersOnNextThrow
+});
+}
+
+/* This check ensures the entire available total is conserved */
+function enforceTotal(){
+scores[0]=Math.max(0,Math.floor(scores[0]));
+scores[1]=Math.max(0,Math.floor(scores[1]));
+pot=Math.max(0,Math.floor(pot));
+
+const total=scores[0]+scores[1]+pot;
+
+/* Correct any rounding or accidental imbalance in the pot */
+if(total!==STARTING_POT){
+pot+=STARTING_POT-total;
+}
+
+if(pot<0){
+pot=0;
+}
+}
+
+function updateScores(){
+enforceTotal();
+
+document.getElementById("score0").textContent=scores[0];
+document.getElementById("score1").textContent=scores[1];
+document.getElementById("potRemaining").textContent=pot;
+
+document.getElementById("playerBox0").classList.toggle("active",player===0&&!gameOver);
+document.getElementById("playerBox1").classList.toggle("active",player===1&&!gameOver);
+
+document.getElementById("visit0").textContent=gameOver?(scores[0]>=WIN_TARGET?"WINNER":"GAME OVER"):(player===0?"Your turn":"Waiting");
+document.getElementById("visit1").textContent=gameOver?(scores[1]>=WIN_TARGET?"WINNER":"GAME OVER"):(player===1?"Your turn":"Waiting");
+}
+
+function updateDarts(){
+for(let i=0;i<3;i++)document.getElementById("dart"+(i+1)).textContent=darts[i]||"—";
+}
+
+function updatePlayerNames(){
+document.getElementById("playerName0").textContent=playerNames[0];
+document.getElementById("playerName1").textContent=playerNames[1];
+if(!gameOver)document.getElementById("turnHeading").textContent=playerNames[player]+" — YOUR TURN";
+}
+
+function editPlayerName(index){
+if(gameOver)return;
+const newName=prompt("Enter a name for Player "+(index+1)+":",playerNames[index]);
+if(newName===null||!newName.trim())return;
+playerNames[index]=newName.trim();
+updatePlayerNames();
+}
+
+function undoLast(){
+if(phase==="select"){returnToNormal();return}
+if(!snapshots.length){
+document.getElementById("message").textContent="Nothing to undo.";
+return;
+}
+
+const s=snapshots.pop();
+scores=[...s.scores];
+pot=s.pot;
+player=s.player;
+darts=[...s.darts];
+dartsThisTurn=s.dartsThisTurn;
+claimed={...s.claimed};
+markers=s.markers.map(m=>({...m}));
+gameOver=s.gameOver;
+clearMarkersOnNextThrow=s.clearMarkersOnNextThrow;
+
+returnToNormal();
+document.getElementById("checkout").textContent="";
+document.getElementById("turnHeading").textContent=gameOver?"GAME OVER":playerNames[player]+" — YOUR TURN";
+document.getElementById("message").textContent="Last dart undone.";
+updateScores();
+updateDarts();
+drawBoard();
+}
+
+/* POINTS ARE MOVED, NEVER CREATED */
+function recordDart(point){
+if(gameOver)return;
+
+const result=scoreAt(point.x,point.y);
+saveSnapshot();
+
+if(clearMarkersOnNextThrow){
+markers=[];
+clearMarkersOnNextThrow=false;
+}
+
+dartsThisTurn++;
+
+let message="";
+let moved=0;
+let awardedTo=null;
+let lost=0;
+
+if(result.key===null){
+message="MISS! No points claimed.";
+}else{
+const owner=claimed[result.key];
+
+if(owner===undefined){
+/* Move points from the pot to the player claiming the area */
+moved=Math.min(result.score,pot);
+
+claimed[result.key]=player;
+scores[player]+=moved;
+pot-=moved;
+awardedTo=player;
+
+message=playerNames[player]+" claims "+result.label+
+". "+moved+" points transferred from the pot.";
+
+}else if(owner===player){
+message="You hit your own "+result.label+" property. No points change.";
+
+}else{
+/* Transfer only what the thrower can actually pay */
+lost=Math.min(result.score,scores[player]);
+
+scores[player]-=lost;
+scores[owner]+=lost;
+
+moved=lost;
+awardedTo=owner;
+
+message=playerNames[player]+" hits "+playerNames[owner]+
+"'s property. "+lost+" points transferred to "+playerNames[owner]+".";
+}
+}
+
+/* The total must always be exactly 1,545 */
+enforceTotal();
+
+markers.push({x:point.x,y:point.y,player});
+
+let dartText=result.label;
+if(moved>0){
+dartText+=" ("+(awardedTo===player?"+":"-")+moved+")";
+}else{
+dartText+=" (0)";
+}
+darts.push(dartText);
+
+returnToNormal();
+updateScores();
+updateDarts();
+
+/* Check whether the player receiving the points has won */
+if(awardedTo!==null && scores[awardedTo]>=WIN_TARGET){
+gameOver=true;
+document.getElementById("turnHeading").textContent=playerNames[awardedTo]+" WINS!";
+document.getElementById("message").textContent=playerNames[awardedTo]+" has reached "+scores[awardedTo]+" points and wins the game!";
+document.getElementById("checkout").textContent="WINNER · "+scores[awardedTo]+" POINTS";
+updateScores();
+drawBoard();
+return;
+}
+
+if(dartsThisTurn===3){
+const finishedPlayer=player;
+player=1-player;
+darts=[];
+dartsThisTurn=0;
+clearMarkersOnNextThrow=true;
+
+updateScores();
+updateDarts();
+
+document.getElementById("message").textContent=message+" "+playerNames[finishedPlayer]+" has finished. "+playerNames[player]+" to throw.";
+document.getElementById("turnHeading").textContent=playerNames[player]+" — YOUR TURN";
+}else{
+document.getElementById("message").textContent=message+" "+(3-dartsThisTurn)+" dart(s) remaining.";
+}
+
+drawBoard();
+}
+
+function handleBoardTouch(event){
+event.preventDefault();
+if(gameOver)return;
+const point=screenToBoard(event);
+if(!point)return;
+if(phase==="aim"){startZoom(point);return}
+if(phase==="select")recordDart(point);
+}
+
+function openNewGame(){document.getElementById("newGameModal").classList.add("open")}
+function closeNewGame(){document.getElementById("newGameModal").classList.remove("open")}
+
+function newGame(){
+scores=[0,0];
+pot=STARTING_POT;
+player=0;
+darts=[];
+dartsThisTurn=0;
+claimed={};
+markers=[];
+phase="aim";
+gameOver=false;
+snapshots=[];
+clearMarkersOnNextThrow=false;
+
+setView(FULL_VIEW);
+document.getElementById("checkout").textContent="";
+document.getElementById("message").textContent="New game! "+playerNames[0]+" throws first.";
+document.getElementById("turnHeading").textContent=playerNames[0]+" — YOUR TURN";
+document.getElementById("boardInstruction").textContent="Touch the board to magnify that area.";
+
+updateScores();
+updateDarts();
+updatePlayerNames();
+drawBoard();
+closeNewGame();
+}
+
+function showRules(){document.getElementById("rulesModal").classList.add("open")}
+function closeRules(){document.getElementById("rulesModal").classList.remove("open")}
+
+document.getElementById("newGameButton").addEventListener("click",openNewGame);
+document.getElementById("cancelNewGame").addEventListener("click",closeNewGame);
+document.getElementById("confirmNewGame").addEventListener("click",newGame);
+document.getElementById("rulesButton").addEventListener("click",showRules);
+document.getElementById("closeRules").addEventListener("click",closeRules);
+document.getElementById("undoButton").addEventListener("click",undoLast);
+document.getElementById("playerName0").addEventListener("click",()=>editPlayerName(0));
+document.getElementById("playerName1").addEventListener("click",()=>editPlayerName(1));
+
+document.getElementById("newGameModal").addEventListener("click",e=>{
+if(e.target.id==="newGameModal")closeNewGame();
+});
+document.getElementById("rulesModal").addEventListener("click",e=>{
+if(e.target.id==="rulesModal")closeRules();
+});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){closeNewGame();closeRules()}
+});
+
+svg.addEventListener("pointerdown",handleBoardTouch,{passive:false});
+
+drawBoard();
+updateScores();
+updatePlayerNames();
+updateDarts();
+</script>
+</body>
+</html>
