@@ -166,6 +166,17 @@ height:100%;
 touch-action:none;
 }
 
+.darts-logo{
+position:absolute;
+top:8px;
+right:8px;
+width:55px;
+height:55px;
+object-fit:contain;
+z-index:2;
+pointer-events:none;
+}
+
 .board-instruction{
 text-align:center;
 font-size:11px;
@@ -179,7 +190,7 @@ display:none;
 
 .controls{
 display:grid;
-grid-template-columns:1fr 1fr;
+grid-template-columns:repeat(3,1fr);
 gap:6px;
 }
 
@@ -205,6 +216,7 @@ color:#222;
 
 button:disabled{
 opacity:.4;
+cursor:not-allowed;
 }
 
 .hidden{display:none!important}
@@ -278,6 +290,8 @@ main{padding:8px}
 <div class="board-wrap">
 <svg id="board" viewBox="0 0 600 600"
 preserveAspectRatio="xMidYMid meet"></svg>
+
+<img src="darts-logo.webp" class="darts-logo" alt="Darts Logo">
 </div>
 
 <div class="board-instruction" id="boardInstruction">
@@ -288,7 +302,8 @@ Touch the board to magnify that area.
 <div class="panel">
 <div class="controls">
 <button class="secondary" onclick="undoLast()">UNDO LAST DART</button>
-<button class="secondary" onclick="newGame()">NEW GAME</button>
+<button class="secondary" id="newLegButton" onclick="startNextLeg()" disabled>NEW LEG</button>
+<button class="secondary" id="newGameButton" onclick="newGame()">NEW GAME</button>
 </div>
 </div>
 
@@ -328,7 +343,155 @@ let gameOver=false;
 let snapshots=[];
 let visitStartScore=501;
 
+let totalDartsThrown=[0,0];
+
+/* MATCH AND LEG TRACKING */
+
+let legWins=[0,0];
+let startingPlayer=0;
+
 const svg=document.getElementById("board");
+
+/* CHECKOUT CALCULATOR */
+
+const checkoutThrows=[];
+
+for(let n=1;n<=20;n++){
+checkoutThrows.push({
+score:n,
+label:"S"+n,
+double:false
+});
+
+checkoutThrows.push({
+score:n*2,
+label:"D"+n,
+double:true
+});
+
+checkoutThrows.push({
+score:n*3,
+label:"T"+n,
+double:false
+});
+}
+
+checkoutThrows.push({
+score:25,
+label:"25",
+double:false
+});
+
+checkoutThrows.push({
+score:50,
+label:"BULL",
+double:true
+});
+
+checkoutThrows.sort((a,b)=>b.score-a.score);
+
+const checkoutFinishes=checkoutThrows
+.filter(t=>t.double)
+.sort((a,b)=>b.score-a.score);
+
+function findCheckout(target,maxDarts=3){
+
+if(target<2||target>170||maxDarts<1)return null;
+
+for(const finish of checkoutFinishes){
+if(finish.score===target){
+return [finish.label];
+}
+}
+
+if(maxDarts>=2){
+
+for(const first of checkoutThrows){
+if(first.score>=target)continue;
+
+const remainder=target-first.score;
+
+for(const finish of checkoutFinishes){
+if(finish.score===remainder){
+return [first.label,finish.label];
+}
+}
+}
+}
+
+if(maxDarts>=3){
+
+for(const first of checkoutThrows){
+if(first.score>=target)continue;
+
+const afterFirst=target-first.score;
+
+for(const second of checkoutThrows){
+if(second.score>=afterFirst)continue;
+
+const remainder=afterFirst-second.score;
+
+for(const finish of checkoutFinishes){
+if(finish.score===remainder){
+return [
+first.label,
+second.label,
+finish.label
+];
+}
+}
+}
+}
+}
+
+return null;
+}
+
+/* PROGRESSIVE CHECKOUT SUGGESTIONS */
+
+function updateDartLabels(){
+
+const labels=[
+document.querySelector("#dart1 + span"),
+document.querySelector("#dart2 + span"),
+document.querySelector("#dart3 + span")
+];
+
+const remaining=scores[player];
+const dartsThrown=darts.length;
+const dartsLeft=3-dartsThrown;
+
+for(let i=0;i<dartsThrown;i++){
+labels[i].textContent="DART "+(i+1);
+}
+
+if(dartsLeft<=0)return;
+
+if(remaining>170){
+for(let i=dartsThrown;i<3;i++){
+labels[i].textContent="DART "+(i+1);
+}
+return;
+}
+
+const route=findCheckout(remaining,dartsLeft);
+
+if(route){
+
+for(let i=0;i<dartsLeft;i++){
+labels[dartsThrown+i].textContent=
+route[i]||"—";
+}
+
+}else{
+
+labels[dartsThrown].textContent="NO OUT";
+
+for(let i=dartsThrown+1;i<3;i++){
+labels[i].textContent="—";
+}
+}
+}
 
 function editPlayerName(index){
 const newName=prompt(
@@ -350,11 +513,16 @@ updatePlayerNames();
 }
 
 function updatePlayerNames(){
-document.getElementById("playerName0").textContent=playerNames[0];
-document.getElementById("playerName1").textContent=playerNames[1];
+document.getElementById("playerName0").textContent=
+playerNames[0]+" · "+legWins[0]+" LEGS";
 
+document.getElementById("playerName1").textContent=
+playerNames[1]+" · "+legWins[1]+" LEGS";
+
+if(!gameOver){
 document.getElementById("turnHeading").textContent=
 playerNames[player]+" — YOUR TURN";
+}
 }
 
 function el(name,attrs,parent){
@@ -627,6 +795,42 @@ recordDart(point);
 }
 }
 
+/* WINNER DISPLAY AND ACCURACY */
+
+function showWinner(winningPlayer,finishingDouble){
+
+const accuracy=Math.round(
+(9/totalDartsThrown[winningPlayer])*100
+);
+
+gameOver=true;
+
+/* Award the leg once when the game is won. */
+legWins[winningPlayer]++;
+
+updatePlayerNames();
+
+document.getElementById("turnHeading").textContent=
+playerNames[winningPlayer]+" WINS!";
+
+document.getElementById("message").textContent=
+"GAME OVER — CONGRATULATIONS!";
+
+document.getElementById("score"+winningPlayer).textContent=
+"WINNER";
+
+document.getElementById("visit"+winningPlayer).textContent=
+accuracy+"% ACCURACY";
+
+document.getElementById("checkout").textContent=
+"Finished on "+finishingDouble+" — "+
+totalDartsThrown[winningPlayer]+" dart finish";
+
+document.getElementById("newLegButton").disabled=false;
+}
+
+/* UPDATED BUST HANDLING */
+
 function recordDart(point){
 const result=scoreAt(point.x,point.y);
 
@@ -642,6 +846,9 @@ double:!!result.double
 };
 
 darts.push(dart);
+
+totalDartsThrown[player]++;
+
 markers.push({
 x:point.x,
 y:point.y,
@@ -650,16 +857,61 @@ dart:darts.length
 });
 
 const runningTotal=darts.reduce((sum,d)=>sum+d.score,0);
-scores[player]=visitStartScore-runningTotal;
+const remaining=visitStartScore-runningTotal;
+
+scores[player]=remaining;
 
 returnToNormal();
 updateVisit();
 
+// Winning double can be hit with any of the three darts.
+if(remaining===0&&result.double){
+showWinner(player,result.label);
+updateScores();
+document.getElementById("score"+player).textContent="WINNER";
+document.getElementById("visit"+player).textContent=
+Math.round((9/totalDartsThrown[player])*100)+"% ACCURACY";
+return;
+}
+
+// Bust is checked immediately after EVERY dart.
+if(remaining<0||remaining===1||(remaining===0&&!result.double)){
+
+const bustedPlayer=playerNames[player];
+const dartsInVisit=darts.length;
+
+// Restore the score to the start of the visit.
+scores[player]=visitStartScore;
+
+// Remove only the darts from this busted visit.
+darts=[];
+markers.splice(-dartsInVisit,dartsInVisit);
+
+// Pass the turn immediately.
+player=1-player;
+visitStartScore=scores[player];
+
+updateScores();
+updateDartLabels();
+drawBoard();
+
+document.getElementById("message").textContent=
+"BUST! "+bustedPlayer+"'s score returns to "+
+scores[1-player]+". "+playerNames[player]+" to throw.";
+
+document.getElementById("turnHeading").textContent=
+playerNames[player]+" — YOUR TURN";
+
+return;
+}
+
+// Three darts completed without a finish or bust.
 if(darts.length===3){
 finishVisit();
 }else{
 document.getElementById("message").textContent=
-"Dart "+darts.length+" recorded. Touch the board for dart "+(darts.length+1)+".";
+"Dart "+darts.length+" recorded. Touch the board for dart "+
+(darts.length+1)+".";
 }
 }
 
@@ -674,6 +926,7 @@ document.getElementById("turnHeading").textContent=
 playerNames[player]+" — YOUR TURN";
 
 updateScores();
+updateDartLabels();
 }
 
 function updateScores(){
@@ -707,14 +960,11 @@ document.getElementById("message").textContent=
 scores[player]=remaining;
 
 if(remaining===0){
-gameOver=true;
-document.getElementById("turnHeading").textContent=
-playerNames[player]+" WINS!";
-document.getElementById("message").textContent=
-"GAME OVER — CONGRATULATIONS!";
-document.getElementById("checkout").textContent=
-"Finished on "+last.label;
+showWinner(player,last.label);
 updateScores();
+document.getElementById("score"+player).textContent="WINNER";
+document.getElementById("visit"+player).textContent=
+Math.round((9/totalDartsThrown[player])*100)+"% ACCURACY";
 return;
 }
 
@@ -730,6 +980,7 @@ player=1-player;
 visitStartScore=scores[player];
 
 updateScores();
+updateDartLabels();
 
 document.getElementById("message").textContent+=
 " "+playerNames[player]+" to throw.";
@@ -752,8 +1003,10 @@ const last=markers[markers.length-1];
 player=last.player;
 scores[player]=last.previousScore??scores[player];
 visitStartScore=scores[player];
+totalDartsThrown[player]=Math.max(0,totalDartsThrown[player]-1);
 markers.pop();
 updateScores();
+updateDartLabels();
 drawBoard();
 }
 return;
@@ -763,6 +1016,9 @@ const removed=darts.pop();
 const marker=markers.pop();
 
 if(removed){
+totalDartsThrown[removed.player]=
+Math.max(0,totalDartsThrown[removed.player]-1);
+
 const visitTotal=darts.reduce((sum,d)=>sum+d.score,0);
 scores[player]=visitStartScore-visitTotal;
 
@@ -773,15 +1029,24 @@ darts[i]?darts[i].label+" ("+darts[i].score+")":"—";
 }
 
 updateScores();
+updateDartLabels();
 drawBoard();
 
 document.getElementById("message").textContent=
 "Last dart removed. Touch the board to throw again.";
 }
 
-function newGame(){
+/* START THE NEXT LEG */
+
+function startNextLeg(){
+
+// A new leg can only start after the previous leg is won.
+if(!gameOver)return;
+
+startingPlayer=1-startingPlayer;
+
 scores=[501,501];
-player=0;
+player=startingPlayer;
 darts=[];
 markers=[];
 phase="aim";
@@ -794,10 +1059,12 @@ setView(FULL_VIEW);
 
 document.getElementById("checkout").textContent="";
 document.getElementById("message").textContent=
-"Touch the dartboard where your dart lands.";
+"Next leg! "+playerNames[player]+" throws first.";
 
-document.getElementById("turnHeading").textContent=
-playerNames[0]+" — YOUR TURN";
+document.getElementById("newLegButton").disabled=true;
+
+document.getElementById("boardInstruction").textContent=
+"Touch the board to magnify that area.";
 
 for(let i=1;i<=3;i++){
 document.getElementById("dart"+i).textContent="—";
@@ -805,6 +1072,50 @@ document.getElementById("dart"+i).textContent="—";
 
 updateScores();
 updatePlayerNames();
+updateDartLabels();
+drawBoard();
+}
+
+/* NEW GAME RESETS THE WHOLE MATCH */
+
+function newGame(){
+
+// Reset the entire match, regardless of whether a leg is in progress.
+scores=[501,501];
+player=0;
+startingPlayer=0;
+darts=[];
+markers=[];
+phase="aim";
+firstTouch=null;
+zoomView=null;
+gameOver=false;
+visitStartScore=501;
+
+totalDartsThrown=[0,0];
+legWins=[0,0];
+
+setView(FULL_VIEW);
+
+document.getElementById("checkout").textContent="";
+document.getElementById("message").textContent=
+"New game! Touch the dartboard where your dart lands.";
+
+document.getElementById("turnHeading").textContent=
+playerNames[0]+" — YOUR TURN";
+
+document.getElementById("newLegButton").disabled=true;
+
+document.getElementById("boardInstruction").textContent=
+"Touch the board to magnify that area.";
+
+for(let i=1;i<=3;i++){
+document.getElementById("dart"+i).textContent="—";
+}
+
+updateScores();
+updatePlayerNames();
+updateDartLabels();
 drawBoard();
 }
 
@@ -815,7 +1126,11 @@ passive:false
 drawBoard();
 updateScores();
 updatePlayerNames();
+updateDartLabels();
 </script>
 
 </body>
 </html>
+
+
+
